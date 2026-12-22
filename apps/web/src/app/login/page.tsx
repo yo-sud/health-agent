@@ -27,37 +27,75 @@ export default function LoginPage() {
     } finally { setLoading(false); }
   }
 
+  async function demoLogin() {
+    setEmail('demo@healthagent.com');
+    setPassword('Demo1234!');
+    setError(''); setLoading(true);
+    try {
+      const data = await apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify({ email: 'demo@healthagent.com', password: 'Demo1234!' }) });
+      setSession(data.access_token, data.user);
+      router.push('/dashboard');
+    } catch (err: any) {
+      setError(err.message || 'Error');
+    } finally { setLoading(false); }
+  }
+
   return (
-    <div style={{ maxWidth: 520, margin: '40px auto' }}>
-      <div className="card">
-        <span className="badge">No diagnóstico ni receta</span>
-        <h1 style={{ marginTop: 12 }}>Health Agent</h1>
-        <p className="muted">Agente de apoyo en salud: seguimiento de malestares y preparación de consulta.</p>
-        {error && <div className="alert">{error}</div>}
-        <form onSubmit={submit}>
-          {mode === 'register' && (
+    <div style={{ maxWidth: 760, margin: '32px auto' }}>
+      <div className="grid grid-2" style={{ alignItems: 'stretch' }}>
+        <div className="card" style={{ background: '#f0fdfa' }}>
+          <span className="badge">No diagn?stico ni receta</span>
+          <h1 style={{ marginTop: 12, marginBottom: 8 }}>Health Agent</h1>
+          <p className="muted">Un asistente para registrar c?mo te sientes y preparar tu pr?xima consulta m?dica.</p>
+          <h3 style={{ marginTop: 20 }}>?C?mo funciona?</h3>
+          <ol style={{ paddingLeft: 18, lineHeight: 1.8, margin: 0 }}>
+            <li><strong>Registra</strong> tu malestar en un check-in r?pido (s?ntoma, intensidad, notas).</li>
+            <li><strong>Revisa</strong> tu historial y tendencias en el dashboard.</li>
+            <li><strong>Genera</strong> un resumen claro para llevar a tu consulta m?dica.</li>
+          </ol>
+          <p className="small muted" style={{ marginTop: 18 }}>
+            Importante: esta herramienta no diagnostica ni receta. Ante se?ales de alarma, busca atenci?n m?dica.
+          </p>
+        </div>
+
+        <div className="card">
+          <h2 style={{ marginBottom: 6 }}>{mode === 'login' ? 'Iniciar sesi?n' : 'Crear cuenta'}</h2>
+          <p className="muted small" style={{ marginTop: 0 }}>Ingresa para comenzar a usar el agente.</p>
+          {error && <div className="alert">{error}</div>}
+          <form onSubmit={submit}>
+            {mode === 'register' && (
+              <div className="field">
+                <label>Nombre completo</label>
+                <input value={fullName} onChange={e => setFullName(e.target.value)} required />
+              </div>
+            )}
             <div className="field">
-              <label>Nombre completo</label>
-              <input value={fullName} onChange={e => setFullName(e.target.value)} required />
+              <label>Email</label>
+              <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
             </div>
+            <div className="field">
+              <label>Contrase?a</label>
+              <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
+            </div>
+            <button className="btn" disabled={loading} type="submit" style={{ width: '100%' }}>
+              {loading ? 'Procesando...' : (mode === 'login' ? 'Entrar' : 'Crear cuenta')}
+            </button>
+          </form>
+
+          {mode === 'login' && (
+            <button className="btn secondary" disabled={loading} onClick={demoLogin} style={{ width: '100%', marginTop: 10 }}>
+              Entrar con cuenta demo
+            </button>
           )}
-          <div className="field">
-            <label>Email</label>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
-          </div>
-          <div className="field">
-            <label>Contraseña</label>
-            <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
-          </div>
-          <button className="btn" disabled={loading} type="submit">{loading ? 'Procesando...' : (mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta')}</button>
-        </form>
-        <p className="small muted" style={{ marginTop: 14 }}>
-          {mode === 'login' ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?'}{' '}
-          <button className="btn secondary" style={{ padding: '4px 8px' }} onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
-            {mode === 'login' ? 'Registrarme' : 'Iniciar sesión'}
-          </button>
-        </p>
-        <p className="small muted">Demo: <code>demo@healthagent.com</code> / <code>Demo1234!</code></p>
+
+          <p className="small muted" style={{ marginTop: 14, textAlign: 'center' }}>
+            {mode === 'login' ? '?No tienes cuenta?' : '?Ya tienes cuenta?'}{' '}
+            <button className="btn secondary" style={{ padding: '4px 8px' }} onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
+              {mode === 'login' ? 'Registrarme' : 'Iniciar sesi?n'}
+            </button>
+          </p>
+          <p className="small muted" style={{ textAlign: 'center' }}>Demo: <code>demo@healthagent.com</code> / <code>Demo1234!</code></p>
+        </div>
       </div>
     </div>
   );

@@ -75,11 +75,14 @@ def generate(
     except Exception as exc:  # pragma: no cover - fallo de inferencia no debe tumbar el API
         raise HTTPException(status_code=500, detail=f"Error al generar: {exc}")
 
-    # El modelo pequeño puede continuar generando otro bloque; recortamos al primero.
-    for marker in ["\nPregunta:", "\nPregunta :", "\nRegistro de check-in:", "\nResumen para consulta (periodo"]:
-        idx = text.find(marker)
+    # El modelo peque?o puede continuar generando otro bloque; recortamos al primero.
+    lower = text.lower()
+    cut = len(text)
+    for marker in ["\npregunta:", "\nregistro de check-in:", "\nresumen para consulta", "\ncheck-in:"]:
+        idx = lower.find(marker)
         if idx > 0:
-            text = text[:idx].strip()
+            cut = min(cut, idx)
+    text = text[:cut].strip()
 
     out_safety = evaluate_user_input(text)
     # En salida bloqueamos solo urgencias o indicaciones de receta/dosis.

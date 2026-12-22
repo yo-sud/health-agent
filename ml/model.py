@@ -149,11 +149,19 @@ class MiniGPT(nn.Module):
             "ln_f.bias": sd["ln_f.bias"],
         }
         for i in range(self.cfg.n_layers):
-            for key in (
-                "ln1.weight", "ln1.bias", "qkv_w", "qkv_b", "proj_w", "proj_b",
-                "ln2.weight", "ln2.bias", "ff1_w", "ff1_b", "ff2_w", "ff2_b",
-            ):
-                arrays[f"h{i}.{key}"] = sd[f"blocks.{i}.{key}"]
+            b = f"blocks.{i}"
+            arrays[f"h{i}.ln1.weight"] = sd[f"{b}.ln1.weight"]
+            arrays[f"h{i}.ln1.bias"] = sd[f"{b}.ln1.bias"]
+            arrays[f"h{i}.qkv_w"] = sd[f"{b}.attn.qkv_w"]
+            arrays[f"h{i}.qkv_b"] = sd[f"{b}.attn.qkv_b"]
+            arrays[f"h{i}.proj_w"] = sd[f"{b}.attn.proj_w"]
+            arrays[f"h{i}.proj_b"] = sd[f"{b}.attn.proj_b"]
+            arrays[f"h{i}.ln2.weight"] = sd[f"{b}.ln2.weight"]
+            arrays[f"h{i}.ln2.bias"] = sd[f"{b}.ln2.bias"]
+            arrays[f"h{i}.ff1_w"] = sd[f"{b}.mlp.ff1_w"]
+            arrays[f"h{i}.ff1_b"] = sd[f"{b}.mlp.ff1_b"]
+            arrays[f"h{i}.ff2_w"] = sd[f"{b}.mlp.ff2_w"]
+            arrays[f"h{i}.ff2_b"] = sd[f"{b}.mlp.ff2_b"]
         import numpy as np
 
         np.savez_compressed(path, **{k: v.detach().cpu().numpy().astype(np.float16) for k, v in arrays.items()})

@@ -12,7 +12,8 @@ app = FastAPI(title="Health Agent API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
-    allow_origin_regex=r"https://.*\.vercel\.app" if settings.app_env != "production" else None,
+    # Permite el dominio de produccion y previews de Vercel de este proyecto.
+    allow_origin_regex=r"https://health-agent(?:-[a-z0-9-]+)?\.vercel\.app",
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "Accept"],

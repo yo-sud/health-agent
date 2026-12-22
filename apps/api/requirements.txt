@@ -8,3 +8,4 @@ python-multipart==0.0.20
 pydantic==2.10.4
 pydantic-settings==2.7.0
 pypdf==5.1.0
+numpy==2.2.6

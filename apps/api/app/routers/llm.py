@@ -76,7 +76,10 @@ def generate(
         raise HTTPException(status_code=500, detail=f"Error al generar: {exc}")
 
     out_safety = evaluate_user_input(text)
-    if out_safety.is_urgent or out_safety.blocked_reason:
+    # En salida bloqueamos solo urgencias o indicaciones de receta/dosis.
+    # El bloqueo de "petición de diagnóstico" se aplica a la entrada del usuario;
+    # aplicarlo también a la salida del modelo pequeño genera falsos positivos.
+    if out_safety.is_urgent or out_safety.blocked_reason == "prescription_request":
         text = (
             "Puedo ayudarte a organizar tus registros y preparar preguntas para tu consulta, "
             "pero no puedo ofrecer diagnósticos, tratamientos ni indicaciones de medicamentos."

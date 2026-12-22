@@ -14,7 +14,7 @@ from corpus import generate_corpus, load_extra_corpus
 from model import MiniGPT
 from tokenizer import BOS, EOS, BPETokenizer
 
-SAFE_PROMPT = "Pregunta: ¿Como puedo organizar mis sintomas para la consulta?\nRespuesta:"
+SAFE_PROMPT = "Pregunta: ?Como puedo organizar mis sintomas antes de la consulta?\nRespuesta:"
 
 
 def get_batch(data: torch.Tensor, block_size: int, batch_size: int, device: str):
@@ -39,16 +39,16 @@ def estimate_loss(model: MiniGPT, data: torch.Tensor, cfg: MiniGPTConfig, device
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--corpus-blocks", type=int, default=6000)
+    ap.add_argument("--corpus-blocks", type=int, default=8000)
     ap.add_argument("--extra-corpus", type=str, default="")
     ap.add_argument("--vocab-size", type=int, default=2048)
     ap.add_argument("--block-size", type=int, default=128)
-    ap.add_argument("--d-model", type=int, default=192)
+    ap.add_argument("--d-model", type=int, default=256)
     ap.add_argument("--n-heads", type=int, default=4)
     ap.add_argument("--n-layers", type=int, default=4)
-    ap.add_argument("--d-ff", type=int, default=768)
+    ap.add_argument("--d-ff", type=int, default=1024)
     ap.add_argument("--dropout", type=float, default=0.1)
-    ap.add_argument("--max-steps", type=int, default=2000)
+    ap.add_argument("--max-steps", type=int, default=4000)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--lr", type=float, default=3e-3)
     ap.add_argument("--seed", type=int, default=42)
@@ -125,11 +125,18 @@ def main() -> None:
             )
 
     # 5) Muestra de generacion
-    prompt_ids = tokenizer.encode(args.sample_prompt, bos=True)
-    if len(prompt_ids) >= cfg.block_size:
+    prompts = [
+        SAFE_PROMPT,
+        "Pregunta: ?Que debo anotar en un check-in?\nRespuesta:",
+        "Pregunta: ?Como preparo un resumen para mi cita medica?\nRespuesta:",
+    ]
+    samples = []
+    for p in prompts:
+        prompt_ids = tokenizer.encode(p, bos=True)
         prompt_ids = prompt_ids[: cfg.block_size - 1]
-    gen = model.generate(torch.tensor([prompt_ids], device=device), 120, temperature=0.8, top_k=40)[0].tolist()
-    sample = tokenizer.decode(gen)
+        gen = model.generate(torch.tensor([prompt_ids], device=device), 120, temperature=0.7, top_k=30)[0].tolist()
+        samples.append(tokenizer.decode(gen))
+    sample = "\n\n".join(samples)
     print("\n--- MUESTRA GENERADA ---\n" + sample + "\n-------------------------\n", flush=True)
     (out_dir / "sample.txt").write_text(sample, encoding="utf-8")
 

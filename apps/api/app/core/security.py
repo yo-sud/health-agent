@@ -8,7 +8,8 @@ from app.core.config import settings
 from app.core.db import get_db
 from app.models.models import User
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# pbkdf2_sha256 evita problemas de compatibilidad passlib/bcrypt en deploys
+pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
 bearer = HTTPBearer()
 
 

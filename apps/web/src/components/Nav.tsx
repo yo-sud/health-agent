@@ -9,7 +9,7 @@ export function Nav() {
   const user = getUser();
   return (
     <div className="nav">
-      <Link href="/dashboard" className={pathname === '/dashboard' ? 'active' : ''}>Dashboard</Link>
+      <Link href="/dashboard" className={pathname === '/dashboard' ? 'active' : ''}>Inicio</Link>
       <Link href="/checkin" className={pathname === '/checkin' ? 'active' : ''}>Check-in</Link>
       <Link href="/consulta" className={pathname === '/consulta' ? 'active' : ''}>Resumen consulta</Link>
       <span className="muted small" style={{ marginLeft: 'auto' }}>{user?.email || ''}</span>

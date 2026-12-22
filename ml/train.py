@@ -66,7 +66,15 @@ def main() -> None:
     # 1) Corpus sintetico (+ textos propios opcionales)
     text = generate_corpus(seed=args.seed, blocks=args.corpus_blocks)
     if args.extra_corpus:
-        text += "\n\n" + load_extra_corpus(args.extra_corpus)
+        extra_path = Path(args.extra_corpus)
+        if extra_path.is_file() and extra_path.suffix == ".jsonl":
+            import json as _json
+            rows = [_json.loads(l) for l in extra_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+            extra = "\n\n".join(f"Pregunta: {r['pregunta']}\nRespuesta: {r['respuesta']}" for r in rows if r.get('pregunta') and r.get('respuesta'))
+        else:
+            extra = load_extra_corpus(extra_path)
+        text += "\n\n" + extra
+        print(f"Corpus extra: {len(extra):,} caracteres", flush=True)
     print(f"Corpus: {len(text):,} caracteres", flush=True)
     (out_dir / "corpus_preview.txt").write_text(text[:4000], encoding="utf-8")
 

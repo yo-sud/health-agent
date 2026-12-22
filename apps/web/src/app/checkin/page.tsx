@@ -68,15 +68,15 @@ export default function CheckinPage() {
     <div>
       <Nav />
       <h1>Check-in de malestares</h1>
-      <p className="muted">Registro estructurado (demo). No es diagn?stico ni reemplaza atenci?n m?dica.</p>
+      <p className="muted">Registro estructurado (demo). No es diagnóstico ni reemplaza atención médica.</p>
       {error && <div className="alert">{error}</div>}
-      {result?.alert && <div className="alert"><strong>Alerta:</strong> {result.alert.message}<br />Se?ales: {result.alert.red_flags?.join(', ')}</div>}
+      {result?.alert && <div className="alert"><strong>Alerta:</strong> {result.alert.message}<br />Señales: {result.alert.red_flags?.join(', ')}</div>}
       {result?.notice && !result?.alert && <div className="notice">{result.notice}</div>}
       <div className="card" style={{ marginBottom: 16 }}>
         <form onSubmit={submit}>
           <div className="grid grid-2">
             <div className="field">
-              <label>S?ntoma principal *</label>
+              <label>Síntoma principal *</label>
               <input value={form.main_symptom} onChange={e=>set('main_symptom', e.target.value)} required placeholder="Ej: dolor de cabeza" />
             </div>
             <div className="field">
@@ -84,24 +84,24 @@ export default function CheckinPage() {
               <input type="number" min={0} max={10} value={form.intensity} onChange={e=>set('intensity', e.target.value)} required />
             </div>
             <div className="field">
-              <label>Duraci?n / frecuencia</label>
-              <input value={form.duration_text} onChange={e=>set('duration_text', e.target.value)} placeholder="Ej: 2 d?as, intermitente" />
+              <label>Duración / frecuencia</label>
+              <input value={form.duration_text} onChange={e=>set('duration_text', e.target.value)} placeholder="Ej: 2 días, intermitente" />
             </div>
             <div className="field">
-              <label>S?ntomas asociados</label>
-              <input value={form.associated_symptoms} onChange={e=>set('associated_symptoms', e.target.value)} placeholder="Ej: n?useas, fatiga" />
+              <label>Síntomas asociados</label>
+              <input value={form.associated_symptoms} onChange={e=>set('associated_symptoms', e.target.value)} placeholder="Ej: náuseas, fatiga" />
             </div>
             <div className="field">
-              <label>Calidad de sue?o (0-10)</label>
+              <label>Calidad de sueño (0-10)</label>
               <input type="number" min={0} max={10} value={form.sleep_quality} onChange={e=>set('sleep_quality', e.target.value)} />
             </div>
             <div className="field">
-              <label>?nimo (0-10)</label>
+              <label>Ánimo (0-10)</label>
               <input type="number" min={0} max={10} value={form.mood} onChange={e=>set('mood', e.target.value)} />
             </div>
           </div>
           <div className="field">
-            <label>Medicaci?n tomada (si aplica)</label>
+            <label>Medicación tomada (si aplica)</label>
             <input value={form.medication} onChange={e=>set('medication', e.target.value)} placeholder="Ej: paracetamol (no indicar dosis recomendada por el sistema)" />
           </div>
           <div className="field">
@@ -113,17 +113,17 @@ export default function CheckinPage() {
       </div>
 
       <div className="card">
-        <h3>Adjuntar documento m?dico (PDF)</h3>
-        <p className="muted small">Opcional. Sube citas m?dicas o resultados para tener antecedentes (datos demo). El texto se extrae para referencia.</p>
+        <h3>Adjuntar documento médico (PDF)</h3>
+        <p className="muted small">Opcional. Sube citas médicas o resultados para tener antecedentes (datos demo). El texto se extrae para referencia.</p>
         {uploadMsg && <div className="notice">{uploadMsg}</div>}
         <form onSubmit={uploadDocument}>
           <div className="grid grid-2">
             <div className="field">
               <label>Tipo de documento</label>
               <select value={docType} onChange={e=>setDocType(e.target.value)}>
-                <option value="cita_medica">Cita m?dica</option>
+                <option value="cita_medica">Cita médica</option>
                 <option value="resultado_laboratorio">Resultado de laboratorio</option>
-                <option value="receta">Receta / indicaci?n</option>
+                <option value="receta">Receta / indicación</option>
                 <option value="otro">Otro</option>
               </select>
             </div>
@@ -165,9 +165,9 @@ export default function CheckinPage() {
               <button className="btn secondary" type="button" onClick={() => setSelectedDoc(null)}>Cerrar</button>
             </div>
             <p className="small muted" style={{ marginTop: 8 }}>
-              Tipo: {selectedDoc.doc_type || '-'} ? Estado: {selectedDoc.status} ? {new Date(selectedDoc.created_at).toLocaleString()}
+              Tipo: {selectedDoc.doc_type || '-'} · Estado: {selectedDoc.status} · {new Date(selectedDoc.created_at).toLocaleString()}
             </p>
-            <h4>Texto extra?do</h4>
+            <h4>Texto extraído</h4>
             {selectedDoc.extracted_text ? (
               <pre style={{ whiteSpace: 'pre-wrap', margin: 0, fontFamily: 'inherit', maxHeight: 320, overflow: 'auto', padding: 12, background: 'white', border: '1px solid #e5e7eb', borderRadius: 8 }}>{selectedDoc.extracted_text}</pre>
             ) : (

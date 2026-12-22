@@ -1,23 +1,23 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 from typing import Optional, List
 from datetime import datetime, date
 from uuid import UUID
 
 
 class RegisterRequest(BaseModel):
-    email: EmailStr
+    email: str = Field(min_length=5, max_length=254)
     full_name: str = Field(min_length=2, max_length=120)
     password: str = Field(min_length=6, max_length=128)
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: str = Field(min_length=5, max_length=254)
     password: str
 
 
 class UserOut(BaseModel):
     id: UUID
-    email: EmailStr
+    email: str = Field(min_length=5, max_length=254)
     full_name: str
     role: str
 

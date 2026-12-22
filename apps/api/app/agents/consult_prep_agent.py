@@ -13,13 +13,13 @@ def build_consult_summary(db: Session, user_id, days: int = 7) -> ConsultSummary
 
     if not rows:
         text = (
-            f"Resumen para consulta (?ltimos {days} d?as)\n"
+            f"Resumen para consulta (últimos {days} días)\n"
             "1. Motivo de consulta: no informado\n"
-            "2. Evoluci?n: no hay check-ins registrados en el periodo.\n"
-            "3. S?ntomas: no informado\n"
-            "4. Medicaci?n/antecedentes reportados: no informado\n"
+            "2. Evolución: no hay check-ins registrados en el periodo.\n"
+            "3. Síntomas: no informado\n"
+            "4. Medicación/antecedentes reportados: no informado\n"
             "5. Cambios relevantes: no informado\n"
-            "6. Preguntas para el profesional:\n- ?Qu? evaluaci?n recomienda seg?n estos s?ntomas?\n- ?Qu? se?ales debo vigilar?\n\n"
+            "6. Preguntas para el profesional:\n- ¿Qué evaluación recomienda según estos síntomas?\n- ¿Qué señales debo vigilar?\n\n"
             f"Aviso: {DISCLAIMER}"
         )
     else:
@@ -32,23 +32,23 @@ def build_consult_summary(db: Session, user_id, days: int = 7) -> ConsultSummary
         timeline = []
         for r in rows[-10:]:
             d = r.checkin_date.strftime('%Y-%m-%d %H:%M')
-            timeline.append(f"- {d}: {r.main_symptom} (intensidad {r.intensity}/10)" + (f", duraci?n: {r.duration_text}" if r.duration_text else ""))
+            timeline.append(f"- {d}: {r.main_symptom} (intensidad {r.intensity}/10)" + (f", duración: {r.duration_text}" if r.duration_text else ""))
         questions = [
-            "?Qu? podr?a estar causando estos s?ntomas y qu? evaluaci?n sugiere?",
-            "?Hay se?ales de alarma a las que deba estar atento?",
-            "?Qu? cambios de h?bitos o seguimiento recomienda?",
+            "¿Qué podría estar causando estos síntomas y qué evaluación sugiere?",
+            "¿Hay señales de alarma a las que deba estar atento?",
+            "¿Qué cambios de hábitos o seguimiento recomienda?",
         ]
         if red_flags:
-            questions.insert(0, "Se registraron se?ales de alarma en el periodo; ?requiere evaluaci?n prioritaria?")
+            questions.insert(0, "Se registraron señales de alarma en el periodo; ¿requiere evaluación prioritaria?")
 
         text = (
-            f"Resumen para consulta (?ltimos {days} d?as)\n"
-            f"1. Motivo de consulta: {last.main_symptom} (?ltimo registro)\n"
-            f"2. Inicio y evoluci?n (l?nea de tiempo):\n" + "\n".join(timeline) + "\n"
-            f"3. S?ntomas reportados: {symptoms}. Intensidad promedio: {sum(intensities)/len(intensities):.1f}/10 (m?x {max(intensities)}/10, m?n {min(intensities)}/10).\n"
-            f"4. Medicaci?n reportada: {meds}. Antecedentes relevantes: no informado (completar en consulta).\n"
-            f"5. Cambios relevantes: primer registro {first.checkin_date.strftime('%Y-%m-%d')} intensidad {first.intensity}/10; ?ltimo {last.checkin_date.strftime('%Y-%m-%d')} intensidad {last.intensity}/10.\n"
-            + (f"   Se?ales de alerta registradas: {', '.join(red_flags)}.\n" if red_flags else "")
+            f"Resumen para consulta (últimos {days} días)\n"
+            f"1. Motivo de consulta: {last.main_symptom} (último registro)\n"
+            f"2. Inicio y evolución (línea de tiempo):\n" + "\n".join(timeline) + "\n"
+            f"3. Síntomas reportados: {symptoms}. Intensidad promedio: {sum(intensities)/len(intensities):.1f}/10 (máx {max(intensities)}/10, mín {min(intensities)}/10).\n"
+            f"4. Medicación reportada: {meds}. Antecedentes relevantes: no informado (completar en consulta).\n"
+            f"5. Cambios relevantes: primer registro {first.checkin_date.strftime('%Y-%m-%d')} intensidad {first.intensity}/10; último {last.checkin_date.strftime('%Y-%m-%d')} intensidad {last.intensity}/10.\n"
+            + (f"   Señales de alerta registradas: {', '.join(red_flags)}.\n" if red_flags else "")
             + "6. Preguntas para el profesional:\n- " + "\n- ".join(questions) + "\n\n"
             f"Aviso: {DISCLAIMER}"
         )

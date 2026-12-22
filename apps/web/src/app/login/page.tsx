@@ -6,7 +6,7 @@ import { apiFetch, setSession } from '@/lib/api';
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<'login'|'register'>('login');
-  const [email, setEmail] = useState('demo@health-agent.local');
+  const [email, setEmail] = useState('demo@healthagent.com');
   const [password, setPassword] = useState('Demo1234!');
   const [fullName, setFullName] = useState('Usuario Demo');
   const [error, setError] = useState('');
@@ -30,9 +30,9 @@ export default function LoginPage() {
   return (
     <div style={{ maxWidth: 520, margin: '40px auto' }}>
       <div className="card">
-        <span className="badge">No diagn?stico ni receta</span>
+        <span className="badge">No diagnóstico ni receta</span>
         <h1 style={{ marginTop: 12 }}>Health Agent</h1>
-        <p className="muted">Agente de apoyo en salud: seguimiento de malestares y preparaci?n de consulta.</p>
+        <p className="muted">Agente de apoyo en salud: seguimiento de malestares y preparación de consulta.</p>
         {error && <div className="alert">{error}</div>}
         <form onSubmit={submit}>
           {mode === 'register' && (
@@ -46,18 +46,18 @@ export default function LoginPage() {
             <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
           </div>
           <div className="field">
-            <label>Contrase?a</label>
+            <label>Contraseña</label>
             <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
           </div>
-          <button className="btn" disabled={loading} type="submit">{loading ? 'Procesando...' : (mode === 'login' ? 'Iniciar sesi?n' : 'Crear cuenta')}</button>
+          <button className="btn" disabled={loading} type="submit">{loading ? 'Procesando...' : (mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta')}</button>
         </form>
         <p className="small muted" style={{ marginTop: 14 }}>
-          {mode === 'login' ? '?No tienes cuenta?' : '?Ya tienes cuenta?'}{' '}
+          {mode === 'login' ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?'}{' '}
           <button className="btn secondary" style={{ padding: '4px 8px' }} onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
-            {mode === 'login' ? 'Registrarme' : 'Iniciar sesi?n'}
+            {mode === 'login' ? 'Registrarme' : 'Iniciar sesión'}
           </button>
         </p>
-        <p className="small muted">Demo: <code>demo@health-agent.local</code> / <code>Demo1234!</code></p>
+        <p className="small muted">Demo: <code>demo@healthagent.com</code> / <code>Demo1234!</code></p>
       </div>
     </div>
   );

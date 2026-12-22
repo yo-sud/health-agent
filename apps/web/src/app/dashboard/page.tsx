@@ -31,22 +31,22 @@ export default function DashboardPage() {
       {error && <div className="alert">{error}</div>}
       <div className="grid grid-2">
         <div className="card">
-          <h3>Tendencia (7 d?as)</h3>
+          <h3>Tendencia (7 días)</h3>
           {!trend ? <p className="muted">Cargando...</p> : (
             <div>
               <p><strong>Check-ins:</strong> {trend.count}</p>
               <p><strong>Intensidad promedio:</strong> {trend.avg_intensity ?? '-'}</p>
-              <p><strong>M?x / M?n:</strong> {trend.max_intensity ?? '-'} / {trend.min_intensity ?? '-'}</p>
-              <p><strong>S?ntomas frecuentes:</strong> {trend.common_symptoms?.length ? trend.common_symptoms.join(', ') : '-'}</p>
+              <p><strong>Máx / Mín:</strong> {trend.max_intensity ?? '-'} / {trend.min_intensity ?? '-'}</p>
+              <p><strong>Síntomas frecuentes:</strong> {trend.common_symptoms?.length ? trend.common_symptoms.join(', ') : '-'}</p>
             </div>
           )}
         </div>
         <div className="card">
           <h3>Estado del agente</h3>
           <ul>
-            <li>Agente de Seguridad: activo (red flags + no diagn?stico)</li>
+            <li>Agente de Seguridad: activo (red flags + no diagnóstico)</li>
             <li>Agente de Seguimiento: activo</li>
-            <li>Agente de Preparaci?n de consulta: activo</li>
+            <li>Agente de Preparación de consulta: activo</li>
             <li>Agente de Documentos: API base (PDF)</li>
             <li>Agente de Recordatorios: scaffold (sin credenciales Google)</li>
           </ul>
@@ -54,10 +54,10 @@ export default function DashboardPage() {
       </div>
 
       <div className="card" style={{ marginTop: 16 }}>
-        <h3>?ltimos check-ins</h3>
-        {checkins.length === 0 ? <p className="muted">A?n no hay registros. Crea el primero en "Check-in".</p> : (
+        <h3>Últimos check-ins</h3>
+        {checkins.length === 0 ? <p className="muted">Aún no hay registros. Crea el primero en "Check-in".</p> : (
           <table>
-            <thead><tr><th>Fecha</th><th>S?ntoma</th><th>Intensidad</th><th>Se?ales</th></tr></thead>
+            <thead><tr><th>Fecha</th><th>Síntoma</th><th>Intensidad</th><th>Señales</th></tr></thead>
             <tbody>
               {checkins.map((c) => (
                 <tr key={c.id}>

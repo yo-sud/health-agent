@@ -37,15 +37,15 @@ export default function CheckinPage() {
     <div>
       <Nav />
       <h1>Check-in de malestares</h1>
-      <p className="muted">Registro estructurado (demo). No es diagn?stico ni reemplaza atenci?n m?dica.</p>
+      <p className="muted">Registro estructurado (demo). No es diagnóstico ni reemplaza atención médica.</p>
       {error && <div className="alert">{error}</div>}
-      {result?.alert && <div className="alert"><strong>Alerta:</strong> {result.alert.message}<br />Se?ales: {result.alert.red_flags?.join(', ')}</div>}
+      {result?.alert && <div className="alert"><strong>Alerta:</strong> {result.alert.message}<br />Señales: {result.alert.red_flags?.join(', ')}</div>}
       {result?.notice && !result?.alert && <div className="notice">{result.notice}</div>}
       <div className="card">
         <form onSubmit={submit}>
           <div className="grid grid-2">
             <div className="field">
-              <label>S?ntoma principal *</label>
+              <label>Síntoma principal *</label>
               <input value={form.main_symptom} onChange={e=>set('main_symptom', e.target.value)} required placeholder="Ej: dolor de cabeza" />
             </div>
             <div className="field">
@@ -53,24 +53,24 @@ export default function CheckinPage() {
               <input type="number" min={0} max={10} value={form.intensity} onChange={e=>set('intensity', e.target.value)} required />
             </div>
             <div className="field">
-              <label>Duraci?n / frecuencia</label>
-              <input value={form.duration_text} onChange={e=>set('duration_text', e.target.value)} placeholder="Ej: 2 d?as, intermitente" />
+              <label>Duración / frecuencia</label>
+              <input value={form.duration_text} onChange={e=>set('duration_text', e.target.value)} placeholder="Ej: 2 días, intermitente" />
             </div>
             <div className="field">
-              <label>S?ntomas asociados</label>
-              <input value={form.associated_symptoms} onChange={e=>set('associated_symptoms', e.target.value)} placeholder="Ej: n?useas, fatiga" />
+              <label>Síntomas asociados</label>
+              <input value={form.associated_symptoms} onChange={e=>set('associated_symptoms', e.target.value)} placeholder="Ej: náuseas, fatiga" />
             </div>
             <div className="field">
-              <label>Calidad de sue?o (0-10)</label>
+              <label>Calidad de sueño (0-10)</label>
               <input type="number" min={0} max={10} value={form.sleep_quality} onChange={e=>set('sleep_quality', e.target.value)} />
             </div>
             <div className="field">
-              <label>?nimo (0-10)</label>
+              <label>Ánimo (0-10)</label>
               <input type="number" min={0} max={10} value={form.mood} onChange={e=>set('mood', e.target.value)} />
             </div>
           </div>
           <div className="field">
-            <label>Medicaci?n tomada (si aplica)</label>
+            <label>Medicación tomada (si aplica)</label>
             <input value={form.medication} onChange={e=>set('medication', e.target.value)} placeholder="Ej: paracetamol (no indicar dosis recomendada por el sistema)" />
           </div>
           <div className="field">

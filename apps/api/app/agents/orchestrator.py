@@ -1,11 +1,11 @@
 from app.agents.safety import evaluate_user_input
 
 INTENTS = {
-    "checkin": ["checkin", "malestar", "sintoma", "s?ntoma", "dolor", "registrar", "me siento"],
-    "consulta": ["consulta", "cita", "medico", "m?dico", "resumen", "preparar"],
+    "checkin": ["checkin", "malestar", "sintoma", "síntoma", "dolor", "registrar", "me siento"],
+    "consulta": ["consulta", "cita", "medico", "médico", "resumen", "preparar"],
     "documento": ["documento", "pdf", "examen", "resultado", "laboratorio"],
     "recordatorio": ["recordatorio", "alarma", "calendario", "correo", "agendar"],
-    "orientacion": ["especialista", "a quien ir", "a qui?n ir", "orientacion", "orientaci?n"],
+    "orientacion": ["especialista", "a quien ir", "a quién ir", "orientacion", "orientación"],
 }
 
 

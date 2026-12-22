@@ -25,8 +25,8 @@ def seed_demo_users():
     db = SessionLocal()
     try:
         demos = [
-            ("demo@health-agent.local", "Usuario Demo", "Demo1234!", "usuario"),
-            ("admin@health-agent.local", "Admin Demo", "Demo1234!", "admin"),
+            ("demo@healthagent.com", "Usuario Demo", "Demo1234!", "usuario"),
+            ("admin@healthagent.com", "Admin Demo", "Demo1234!", "admin"),
         ]
         for email, name, pwd, role in demos:
             exists = db.execute(select(User).where(User.email == email)).scalar_one_or_none()

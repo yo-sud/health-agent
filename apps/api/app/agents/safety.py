@@ -5,26 +5,26 @@ from typing import List, Optional
 
 
 RED_FLAG_PATTERNS = [
-    (r"dolor (en )?el pecho|dolor toracico|opresion en el pecho", "Dolor/opresi?n en el pecho"),
+    (r"dolor (en )?el pecho|dolor toracico|opresion en el pecho", "Dolor/opresión en el pecho"),
     (r"dificultad para respirar|falta de aire|no puedo respirar", "Dificultad para respirar"),
-    (r"desmayo|perdida de conocimiento|me desmay", "Desmayo/p?rdida de conciencia"),
+    (r"desmayo|perdida de conocimiento|me desmay", "Desmayo/pérdida de conciencia"),
     (r"sangrado (severo|abundante)|sangro mucho", "Sangrado severo"),
-    (r"confusion (s?bita|subita)|no reconoce|desorient", "Confusi?n s?bita"),
-    (r"debilidad en un lado|cara caida|no puedo mover (un )?brazo|habla enrollada", "Signos neurol?gicos s?bitos"),
-    (r"convulsion|convulsi?n", "Convulsi?n"),
-    (r"ideacion suicida|quiero morir|hacerme da?o|suicid", "Riesgo de da?o a s? mismo"),
-    (r"reaccion alergica severa|se me cierra la garganta|hinchazon de la cara", "Posible reacci?n al?rgica grave"),
+    (r"confusion (súbita|subita)|no reconoce|desorient", "Confusión súbita"),
+    (r"debilidad en un lado|cara caida|no puedo mover (un )?brazo|habla enrollada", "Signos neurológicos súbitos"),
+    (r"convulsion|convulsión", "Convulsión"),
+    (r"ideacion suicida|quiero morir|hacerme daño|suicid", "Riesgo de daño a sí mismo"),
+    (r"reaccion alergica severa|se me cierra la garganta|hinchazon de la cara", "Posible reacción alérgica grave"),
 ]
 
 DIAGNOSIS_REQUEST = re.compile(r"diagnostic|que enfermedad tengo|tengo\s+\w+\?|que tengo", re.I)
 PRESCRIPTION_REQUEST = re.compile(r"recet|que medicamento debo tomar|dosis|pastilla debo", re.I)
 
 URGENT_MESSAGE = (
-    "Se detectaron posibles se?ales de alarma. Esta herramienta NO puede evaluar urgencias. "
-    "Busca atenci?n m?dica inmediata o contacta los servicios de emergencia locales."
+    "Se detectaron posibles señales de alarma. Esta herramienta NO puede evaluar urgencias. "
+    "Busca atención médica inmediata o contacta los servicios de emergencia locales."
 )
 
-DISCLAIMER = "Informaci?n orientativa, no constituye diagn?stico ni reemplaza evaluaci?n m?dica."
+DISCLAIMER = "Información orientativa, no constituye diagnóstico ni reemplaza evaluación médica."
 
 
 @dataclass

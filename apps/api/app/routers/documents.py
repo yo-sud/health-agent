@@ -16,7 +16,7 @@ async def upload_document(file: UploadFile = File(...), db: Session = Depends(ge
         raise HTTPException(status_code=400, detail="Solo se permiten PDFs en el MVP")
     content = await file.read()
     if len(content) > 5 * 1024 * 1024:
-        raise HTTPException(status_code=400, detail="Archivo demasiado grande (m?x 5MB)")
+        raise HTTPException(status_code=400, detail="Archivo demasiado grande (máx 5MB)")
     text = ""
     try:
         import io

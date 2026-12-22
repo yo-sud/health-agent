@@ -69,14 +69,14 @@ export default function CheckinPage() {
     <div>
       <Nav />
       <div className="badge">Paso 1</div>
-      <h1 style={{ marginBottom: 6 }}>Registrar c?mo me siento</h1>
-      <p className="muted" style={{ marginTop: 0 }}>Completa este check-in para guardar tu estado de salud. Luego podr?s generar un resumen para tu consulta.</p>
+      <h1 style={{ marginBottom: 6 }}>Registrar cómo me siento</h1>
+      <p className="muted" style={{ marginTop: 0 }}>Completa este check-in para guardar tu estado de salud. Luego podrás generar un resumen para tu consulta.</p>
       {error && <div className="alert">{error}</div>}
-      {result?.alert && <div className="alert"><strong>Se?al de alerta detectada:</strong> {result.alert.message}<br /><strong>Se?ales:</strong> {result.alert.red_flags?.join(', ')}</div>}
+      {result?.alert && <div className="alert"><strong>Señal de alerta detectada:</strong> {result.alert.message}<br /><strong>Señales:</strong> {result.alert.red_flags?.join(', ')}</div>}
       {result?.notice && !result?.alert && <div className="notice">{result.notice}</div>}
       {result && !result?.alert && (
         <div className="notice" style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span>Check-in guardado. ?Quieres preparar un resumen para tu consulta?</span>
+          <span>Check-in guardado. ¿Quieres preparar un resumen para tu consulta?</span>
           <Link href="/consulta" className="btn" style={{ display: 'inline-block' }}>Ir a resumen de consulta</Link>
         </div>
       )}
@@ -86,7 +86,7 @@ export default function CheckinPage() {
         <form onSubmit={submit}>
           <div className="grid grid-2">
             <div className="field">
-              <label>S?ntoma principal *</label>
+              <label>Síntoma principal *</label>
               <input value={form.main_symptom} onChange={e=>set('main_symptom', e.target.value)} required placeholder="Ej: dolor de cabeza" />
             </div>
             <div className="field">
@@ -94,24 +94,24 @@ export default function CheckinPage() {
               <input type="number" min={0} max={10} value={form.intensity} onChange={e=>set('intensity', e.target.value)} required />
             </div>
             <div className="field">
-              <label>Duraci?n / frecuencia</label>
-              <input value={form.duration_text} onChange={e=>set('duration_text', e.target.value)} placeholder="Ej: 2 d?as, intermitente" />
+              <label>Duración / frecuencia</label>
+              <input value={form.duration_text} onChange={e=>set('duration_text', e.target.value)} placeholder="Ej: 2 días, intermitente" />
             </div>
             <div className="field">
-              <label>S?ntomas asociados</label>
-              <input value={form.associated_symptoms} onChange={e=>set('associated_symptoms', e.target.value)} placeholder="Ej: n?useas, fatiga" />
+              <label>Síntomas asociados</label>
+              <input value={form.associated_symptoms} onChange={e=>set('associated_symptoms', e.target.value)} placeholder="Ej: náuseas, fatiga" />
             </div>
             <div className="field">
-              <label>Calidad de sue?o (0-10)</label>
+              <label>Calidad de sueño (0-10)</label>
               <input type="number" min={0} max={10} value={form.sleep_quality} onChange={e=>set('sleep_quality', e.target.value)} />
             </div>
             <div className="field">
-              <label>?nimo (0-10)</label>
+              <label>Ánimo (0-10)</label>
               <input type="number" min={0} max={10} value={form.mood} onChange={e=>set('mood', e.target.value)} />
             </div>
           </div>
           <div className="field">
-            <label>Medicaci?n tomada (si aplica)</label>
+            <label>Medicación tomada (si aplica)</label>
             <input value={form.medication} onChange={e=>set('medication', e.target.value)} placeholder="Ej: paracetamol (no indicar dosis recomendada por el sistema)" />
           </div>
           <div className="field">
@@ -123,17 +123,17 @@ export default function CheckinPage() {
       </div>
 
       <div className="card">
-        <h3 style={{ marginTop: 0 }}>Adjuntar documento m?dico (PDF) <span className="muted small">(opcional)</span></h3>
-        <p className="muted small">Sube una cita m?dica o resultado para guardar antecedentes. El texto se extrae para referencia.</p>
+        <h3 style={{ marginTop: 0 }}>Adjuntar documento médico (PDF) <span className="muted small">(opcional)</span></h3>
+        <p className="muted small">Sube una cita médica o resultado para guardar antecedentes. El texto se extrae para referencia.</p>
         {uploadMsg && <div className="notice">{uploadMsg}</div>}
         <form onSubmit={uploadDocument}>
           <div className="grid grid-2">
             <div className="field">
               <label>Tipo de documento</label>
               <select value={docType} onChange={e=>setDocType(e.target.value)}>
-                <option value="cita_medica">Cita m?dica</option>
+                <option value="cita_medica">Cita médica</option>
                 <option value="resultado_laboratorio">Resultado de laboratorio</option>
-                <option value="receta">Receta / indicaci?n</option>
+                <option value="receta">Receta / indicación</option>
                 <option value="otro">Otro</option>
               </select>
             </div>
@@ -175,9 +175,9 @@ export default function CheckinPage() {
               <button className="btn secondary" type="button" onClick={() => setSelectedDoc(null)}>Cerrar</button>
             </div>
             <p className="small muted" style={{ marginTop: 8 }}>
-              Tipo: {selectedDoc.doc_type || '-'} ? Estado: {selectedDoc.status} ? {new Date(selectedDoc.created_at).toLocaleString()}
+              Tipo: {selectedDoc.doc_type || '-'} · Estado: {selectedDoc.status} · {new Date(selectedDoc.created_at).toLocaleString()}
             </p>
-            <h4>Texto extra?do</h4>
+            <h4>Texto extraído</h4>
             {selectedDoc.extracted_text ? (
               <pre style={{ whiteSpace: 'pre-wrap', margin: 0, fontFamily: 'inherit', maxHeight: 320, overflow: 'auto', padding: 12, background: 'white', border: '1px solid #e5e7eb', borderRadius: 8 }}>{selectedDoc.extracted_text}</pre>
             ) : (

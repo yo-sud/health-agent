@@ -32,7 +32,10 @@ export default function LoginPage() {
     setPassword('Demo1234!');
     setError(''); setLoading(true);
     try {
-      const data = await apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify({ email: 'demo@healthagent.com', password: 'Demo1234!' }) });
+      const data = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: 'demo@healthagent.com', password: 'Demo1234!' }),
+      });
       setSession(data.access_token, data.user);
       router.push('/dashboard');
     } catch (err: any) {
@@ -44,22 +47,22 @@ export default function LoginPage() {
     <div style={{ maxWidth: 760, margin: '32px auto' }}>
       <div className="grid grid-2" style={{ alignItems: 'stretch' }}>
         <div className="card" style={{ background: '#f0fdfa' }}>
-          <span className="badge">No diagn?stico ni receta</span>
+          <span className="badge">No diagnóstico ni receta</span>
           <h1 style={{ marginTop: 12, marginBottom: 8 }}>Health Agent</h1>
-          <p className="muted">Un asistente para registrar c?mo te sientes y preparar tu pr?xima consulta m?dica.</p>
-          <h3 style={{ marginTop: 20 }}>?C?mo funciona?</h3>
+          <p className="muted">Un asistente para registrar cómo te sientes y preparar tu próxima consulta médica.</p>
+          <h3 style={{ marginTop: 20 }}>¿Cómo funciona?</h3>
           <ol style={{ paddingLeft: 18, lineHeight: 1.8, margin: 0 }}>
-            <li><strong>Registra</strong> tu malestar en un check-in r?pido (s?ntoma, intensidad, notas).</li>
-            <li><strong>Revisa</strong> tu historial y tendencias en el dashboard.</li>
-            <li><strong>Genera</strong> un resumen claro para llevar a tu consulta m?dica.</li>
+            <li><strong>Registra</strong> tu malestar en un check-in rápido (síntoma, intensidad, notas).</li>
+            <li><strong>Revisa</strong> tu historial y tendencias en el inicio.</li>
+            <li><strong>Genera</strong> un resumen claro para llevar a tu consulta médica.</li>
           </ol>
           <p className="small muted" style={{ marginTop: 18 }}>
-            Importante: esta herramienta no diagnostica ni receta. Ante se?ales de alarma, busca atenci?n m?dica.
+            Importante: esta herramienta no diagnostica ni receta. Ante señales de alarma, busca atención médica.
           </p>
         </div>
 
         <div className="card">
-          <h2 style={{ marginBottom: 6 }}>{mode === 'login' ? 'Iniciar sesi?n' : 'Crear cuenta'}</h2>
+          <h2 style={{ marginBottom: 6 }}>{mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}</h2>
           <p className="muted small" style={{ marginTop: 0 }}>Ingresa para comenzar a usar el agente.</p>
           {error && <div className="alert">{error}</div>}
           <form onSubmit={submit}>
@@ -74,7 +77,7 @@ export default function LoginPage() {
               <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
             </div>
             <div className="field">
-              <label>Contrase?a</label>
+              <label>Contraseña</label>
               <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
             </div>
             <button className="btn" disabled={loading} type="submit" style={{ width: '100%' }}>
@@ -89,9 +92,9 @@ export default function LoginPage() {
           )}
 
           <p className="small muted" style={{ marginTop: 14, textAlign: 'center' }}>
-            {mode === 'login' ? '?No tienes cuenta?' : '?Ya tienes cuenta?'}{' '}
+            {mode === 'login' ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?'}{' '}
             <button className="btn secondary" style={{ padding: '4px 8px' }} onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
-              {mode === 'login' ? 'Registrarme' : 'Iniciar sesi?n'}
+              {mode === 'login' ? 'Registrarme' : 'Iniciar sesión'}
             </button>
           </p>
           <p className="small muted" style={{ textAlign: 'center' }}>Demo: <code>demo@healthagent.com</code> / <code>Demo1234!</code></p>

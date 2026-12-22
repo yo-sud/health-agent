@@ -50,3 +50,11 @@ async def upload_document(
 def list_documents(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     rows = db.execute(select(Document).where(Document.user_id == current_user.id).order_by(Document.created_at.desc()).limit(50)).scalars().all()
     return rows
+
+
+@router.get("/{document_id}", response_model=DocumentOut)
+def get_document(document_id: str, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    doc = db.execute(select(Document).where(Document.id == document_id, Document.user_id == current_user.id)).scalar_one_or_none()
+    if not doc:
+        raise HTTPException(status_code=404, detail="Documento no encontrado")
+    return doc

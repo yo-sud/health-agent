@@ -17,6 +17,8 @@ export default function CheckinPage() {
   const [uploading, setUploading] = useState(false);
   const [uploadMsg, setUploadMsg] = useState('');
   const [docs, setDocs] = useState<any[]>([]);
+  const [selectedDoc, setSelectedDoc] = useState<any | null>(null);
+  const [loadingDoc, setLoadingDoc] = useState(false);
 
   async function loadDocs() {
     try { setDocs(await apiFetch('/api/documents')); } catch { /* ignore */ }
@@ -136,7 +138,7 @@ export default function CheckinPage() {
         <h4 style={{ marginTop: 18 }}>Documentos subidos</h4>
         {docs.length === 0 ? <p className="muted small">No hay documentos.</p> : (
           <table>
-            <thead><tr><th>Fecha</th><th>Tipo</th><th>Archivo</th><th>Estado</th></tr></thead>
+            <thead><tr><th>Fecha</th><th>Tipo</th><th>Archivo</th><th>Estado</th><th></th></tr></thead>
             <tbody>
               {docs.map((d) => (
                 <tr key={d.id}>
@@ -144,10 +146,34 @@ export default function CheckinPage() {
                   <td>{d.doc_type || '-'}</td>
                   <td>{d.filename}</td>
                   <td className="small muted">{d.status}</td>
+                  <td><button className="btn secondary" type="button" onClick={async () => {
+                    setLoadingDoc(true); setError('');
+                    try { const full = await apiFetch(`/api/documents/${d.id}`); setSelectedDoc(full); }
+                    catch (err:any) { setError(err.message); }
+                    finally { setLoadingDoc(false); }
+                  }}>{loadingDoc && selectedDoc?.id===d.id ? '...' : 'Ver'}</button></td>
                 </tr>
               ))}
             </tbody>
           </table>
+        )}
+
+        {selectedDoc && (
+          <div className="card" style={{ marginTop: 16, background: '#f9fafb' }}>
+            <div style={{ display:'flex', justifyContent:'space-between', gap:12, alignItems:'center' }}>
+              <h4 style={{ margin: 0 }}>Documento: {selectedDoc.filename}</h4>
+              <button className="btn secondary" type="button" onClick={() => setSelectedDoc(null)}>Cerrar</button>
+            </div>
+            <p className="small muted" style={{ marginTop: 8 }}>
+              Tipo: {selectedDoc.doc_type || '-'} ? Estado: {selectedDoc.status} ? {new Date(selectedDoc.created_at).toLocaleString()}
+            </p>
+            <h4>Texto extra?do</h4>
+            {selectedDoc.extracted_text ? (
+              <pre style={{ whiteSpace: 'pre-wrap', margin: 0, fontFamily: 'inherit', maxHeight: 320, overflow: 'auto', padding: 12, background: 'white', border: '1px solid #e5e7eb', borderRadius: 8 }}>{selectedDoc.extracted_text}</pre>
+            ) : (
+              <p className="muted small">No se pudo extraer texto del PDF (o el PDF no contiene texto seleccionable).</p>
+            )}
+          </div>
         )}
       </div>
     </div>

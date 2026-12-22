@@ -91,6 +91,7 @@ class DocumentOut(BaseModel):
     doc_type: Optional[str]
     document_date: Optional[date]
     status: str
+    extracted_text: Optional[str] = None
     created_at: datetime
 
     class Config:

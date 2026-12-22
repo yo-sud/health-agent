@@ -62,7 +62,7 @@ export default function ChatPage() {
         <div className="alert">
           <strong>Aún no hay pesos cargados.</strong> Abre el notebook de Google Colab (
           <code>ml/notebooks/entrenar_mini_llm.ipynb</code>), entrena y copia <code>config.json</code>,{' '}
-          <code>tokenizer.json</code> y <code>weights.npz</code> a <code>ml/artifacts/</code>, luego haz redeploy en Render.
+          <code>tokenizer.json</code> y <code>weights.npz</code> a <code>apps/api/ml_artifacts/</code>, luego haz redeploy en Render.
         </div>
       )}
       {status?.available && (

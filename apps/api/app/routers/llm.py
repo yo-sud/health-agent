@@ -60,7 +60,7 @@ def generate(
     if model is None:
         raise HTTPException(
             status_code=503,
-            detail="El mini-LLM aún no tiene pesos. Entrena en Google Colab y copia config.json, tokenizer.json y weights.npz a ml/artifacts/.",
+            detail="El mini-LLM aún no tiene pesos. Entrena en Google Colab y copia config.json, tokenizer.json y weights.npz a apps/api/ml_artifacts/.",
         )
 
     prompt = payload.prompt.strip()

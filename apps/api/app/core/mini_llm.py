@@ -1,22 +1,70 @@
-"""Inferencia del mini-LLM en NumPy puro (sin PyTorch) para el plan gratuito de Render."""
+"""Inferencia del mini-LLM en NumPy puro (sin PyTorch) para el plan gratuito de Render.
+
+Autocontenido dentro de apps/api: no depende del directorio ml/ del repositorio.
+"""
 from __future__ import annotations
 
 import json
 import math
 import os
-import sys
+import re
 from pathlib import Path
 
 import numpy as np
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-
-from ml.tokenizer import BOS, EOS, BPETokenizer  # noqa: E402
-
+PAD, BOS, EOS, UNK = "<pad>", "<bos>", "<eos>", "<unk>"
+SPECIALS = {PAD, BOS, EOS, UNK}
+BOUNDARY = "\u0120"
 _EPS = 1e-5
 _SQRT_2_OVER_PI = math.sqrt(2.0 / math.pi)
+
+
+class _BPETokenizer:
+    """Carga el vocabulario y merges entrenados desde cero (formato ml/tokenizer.py)."""
+
+    def __init__(self, data: dict):
+        self.vocab = data["vocab"]
+        self.id_to_token = {i: t for t, i in self.vocab.items()}
+        self.ranks = {tuple(m): i for i, m in enumerate(data["merges"])}
+
+    @classmethod
+    def load(cls, path: Path) -> "_BPETokenizer":
+        return cls(json.loads(path.read_text(encoding="utf-8")))
+
+    @staticmethod
+    def _normalize(text: str) -> str:
+        norm = re.sub(r"\s+", " ", (text or "").lower()).strip()
+        return norm.replace(" ", BOUNDARY)
+
+    def _bpe_word(self, word: tuple[str, ...]) -> list[str]:
+        parts = list(word)
+        while len(parts) > 1:
+            best_rank, best_idx = None, -1
+            for i in range(len(parts) - 1):
+                r = self.ranks.get((parts[i], parts[i + 1]))
+                if r is not None and (best_rank is None or r < best_rank):
+                    best_rank, best_idx = r, i
+            if best_idx < 0:
+                break
+            parts[best_idx : best_idx + 2] = [parts[best_idx] + parts[best_idx + 1]]
+        return parts
+
+    def encode(self, text: str, *, bos: bool = False, eos: bool = False) -> list[int]:
+        ids = [self.vocab[BOS]] if bos else []
+        norm = self._normalize(text)
+        if norm:
+            for w in norm.split(BOUNDARY):
+                if w:
+                    for piece in self._bpe_word(tuple(BOUNDARY + w)):
+                        ids.append(self.vocab.get(piece, self.vocab[UNK]))
+        if eos:
+            ids.append(self.vocab[EOS])
+        return ids
+
+    def decode(self, ids: list[int]) -> str:
+        return "".join(
+            t for i in ids if (t := self.id_to_token.get(int(i), UNK)) not in SPECIALS
+        ).replace(BOUNDARY, " ").strip()
 
 
 def _layernorm(x: np.ndarray, w: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -40,7 +88,7 @@ class MiniLLM:
 
     def __init__(self, artifacts_dir: Path):
         self.cfg = json.loads((artifacts_dir / "config.json").read_text(encoding="utf-8"))
-        self.tokenizer = BPETokenizer.load(artifacts_dir / "tokenizer.json")
+        self.tokenizer = _BPETokenizer.load(artifacts_dir / "tokenizer.json")
         raw = np.load(artifacts_dir / "weights.npz")
         self.w = {k: raw[k].astype(np.float32) for k in raw.files}
         self.n_layers = int(self.cfg["n_layers"])
@@ -105,7 +153,8 @@ class MiniLLM:
             else:
                 scaled = logits / temperature
                 if top_k > 0:
-                    idx = np.argpartition(scaled, -min(top_k, len(scaled)))[-min(top_k, len(scaled)) :]
+                    k = min(top_k, len(scaled))
+                    idx = np.argpartition(scaled, -k)[-k:]
                     masked = np.full_like(scaled, -1e9)
                     masked[idx] = scaled[idx]
                     scaled = masked
@@ -123,17 +172,20 @@ class MiniLLM:
 
 
 def find_artifacts_dir() -> Path | None:
-    candidates = []
+    candidates: list[Path] = []
     env = os.getenv("ML_ARTIFACTS_DIR")
     if env:
         candidates.append(Path(env))
     cwd = Path.cwd()
     candidates += [
-        REPO_ROOT / "ml" / "artifacts",
-        cwd / "ml" / "artifacts",
+        cwd / "ml_artifacts",       # recomendado en Render (dentro de apps/api)
+        cwd / "ml" / "artifacts",   # desarrollo local
         cwd / "artifacts",
-        REPO_ROOT / "ml" / "artifacts" / "default",
     ]
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        candidates.append(parent / "ml" / "artifacts")
+        candidates.append(parent / "apps" / "api" / "ml_artifacts")
     for c in candidates:
         if (c / "weights.npz").is_file() and (c / "tokenizer.json").is_file() and (c / "config.json").is_file():
             return c

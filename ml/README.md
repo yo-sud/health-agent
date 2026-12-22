@@ -24,7 +24,7 @@ Es un modelo **pequeño** (~4 M parámetros) entrenado sobre un corpus reducido:
 
 ## 2) Publicar los pesos para Render
 
-Opción A (recomendada, sin storage adicional): copia esos 3 archivos a `ml/artifacts/` en el repositorio y haz `git add ml/artifacts && git commit && git push`. Luego **Redeploy** en Render.
+Opción A (recomendada, sin storage adicional): copia esos 3 archivos a **`apps/api/ml_artifacts/`** en el repositorio y haz `git add apps/api/ml_artifacts && git commit && git push`. Luego **Redeploy** en Render (el contenedor de Render incluye `apps/api`, por eso los pesos van ahí; también puedes indicar otra ruta con `ML_ARTIFACTS_DIR`). Para desarrollo local también se buscan en `ml/artifacts/`.
 
 Opción B: descárgalos desde Colab y súbelos por el panel de Render con `ML_ARTIFACTS_DIR` apuntando a esa carpeta (en el plan gratuito sin disco persistente, conviene incluirlos en el build).
 

@@ -12,6 +12,7 @@ export function Nav() {
       <Link href="/dashboard" className={pathname === '/dashboard' ? 'active' : ''}>Inicio</Link>
       <Link href="/checkin" className={pathname === '/checkin' ? 'active' : ''}>Check-in</Link>
       <Link href="/consulta" className={pathname === '/consulta' ? 'active' : ''}>Resumen consulta</Link>
+      <Link href="/chat" className={pathname === '/chat' ? 'active' : ''}>Probar modelo</Link>
       <span className="muted small" style={{ marginLeft: 'auto' }}>{user?.email || ''}</span>
       <button className="btn secondary" onClick={() => { clearSession(); router.push('/login'); }}>Salir</button>
     </div>

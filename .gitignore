@@ -18,3 +18,7 @@ out/
 # os
 .DS_Store
 Thumbs.db
+
+# artefactos temporales de entrenamiento (los pesos si se versionan para Render)
+ml/artifacts/corpus_preview.txt
+ml/artifacts/sample.txt

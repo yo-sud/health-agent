@@ -5,7 +5,7 @@ from app.core.config import settings
 from app.core.db import SessionLocal
 from app.core.security import hash_password
 from app.models.models import User
-from app.routers import auth, checkins, consult, agent, documents, reminders
+from app.routers import auth, checkins, consult, agent, documents, reminders, llm
 
 app = FastAPI(title="Health Agent API", version="0.1.0")
 
@@ -49,3 +49,4 @@ app.include_router(consult.router)
 app.include_router(agent.router)
 app.include_router(documents.router)
 app.include_router(reminders.router)
+app.include_router(llm.router)

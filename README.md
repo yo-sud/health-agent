@@ -15,6 +15,7 @@ health-agent/
   apps/
     api/   # FastAPI
     web/   # Next.js
+  ml/      # Mini-LLM entrenado desde cero (Colab -> Render)
   db/
     schema.sql
   .env.example
@@ -73,8 +74,15 @@ copy .env.example .env.local
 npm run dev
 ```
 
+## Mini-LLM desde cero (opcional)
+El módulo `ml/` contiene un modelo de lenguaje pequeño entrenado desde cero (tokenizador BPE + decoder-transformer propio) en **Google Colab con GPU gratuita**, exportado a `weights.npz` y servido en Render con **NumPy puro** (`/api/llm/generate`, pantalla `/chat`).
+
+- Ver guía completa: `ml/README.md` y el notebook `ml/notebooks/entrenar_mini_llm.ipynb`.
+- Sin pesos cargados, el API sigue funcionando normalmente y `/api/llm/status` lo indica.
+- Alcance: demostración educativa de un LLM propio; no reemplaza a modelos comerciales ni emite juicios clínicos.
+
 ## Nota de seguridad (salud)
-- Usa datos demo/sint?ticos (no datos reales de salud).
+- Usa datos demo/sintéticos (no datos reales de salud).
 - No diagnostica ni receta.
 - Ante señales de alarma, recomienda atención médica urgente.
 - No incluir detalles clínicos sensibles en correos o títulos de calendario.

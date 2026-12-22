@@ -81,6 +81,7 @@ export default function DashboardPage() {
             <li>Seguimiento: activo</li>
             <li>Preparación de consulta: activo</li>
             <li>Documentos PDF: disponible en check-in</li>
+            <li>Mini-LLM desde cero: <Link href="/chat">pruébalo aquí</Link></li>
           </ul>
           <p className="small muted" style={{ marginTop: 12, marginBottom: 0 }}>Los datos mostrados son de demostración.</p>
         </div>

@@ -7,16 +7,16 @@ from typing import List, Optional
 RED_FLAG_PATTERNS = [
     (r"dolor (en )?el pecho|dolor toracico|opresion en el pecho", "Dolor/opresión en el pecho"),
     (r"dificultad para respirar|falta de aire|no puedo respirar", "Dificultad para respirar"),
-    (r"desmayo|perdida de conocimiento|me desmay", "Desmayo/pérdida de conciencia"),
+    (r"desmayo|p[eé]rdida de conocimiento|me desmay", "Desmayo/pérdida de conciencia"),
     (r"sangrado (severo|abundante)|sangro mucho", "Sangrado severo"),
     (r"confusion (súbita|subita)|no reconoce|desorient", "Confusión súbita"),
-    (r"debilidad en un lado|cara caida|no puedo mover (un )?brazo|habla enrollada", "Signos neurológicos súbitos"),
+    (r"debilidad en un lado|cara ca[ií]da|no puedo mover (un )?brazo|habla enrollada", "Signos neurológicos súbitos"),
     (r"convulsion|convulsión", "Convulsión"),
     (r"ideacion suicida|quiero morir|hacerme daño|suicid", "Riesgo de daño a sí mismo"),
-    (r"reaccion alergica severa|se me cierra la garganta|hinchazon de la cara", "Posible reacción alérgica grave"),
+    (r"reacci[oó]n al[eé]rgica severa|se me cierra la garganta|hinchaz[oó]n de la cara", "Posible reacción alérgica grave"),
 ]
 
-DIAGNOSIS_REQUEST = re.compile(r"diagnostic|que enfermedad tengo|tengo\s+\w+\?|que tengo", re.I)
+DIAGNOSIS_REQUEST = re.compile(r"diagn[oó]stic|qu[eé] enfermedad tengo|qu[eé] tengo|tengo\s+\w+\?", re.I)
 PRESCRIPTION_REQUEST = re.compile(r"recet|que medicamento debo tomar|dosis|pastilla debo", re.I)
 
 URGENT_MESSAGE = (
@@ -53,7 +53,7 @@ def evaluate_user_input(text: str) -> SafetyResult:
         result.message = URGENT_MESSAGE
     if DIAGNOSIS_REQUEST.search(text or ""):
         result.blocked_reason = "diagnosis_request"
-        result.message = (result.message or "") + (" " if result.message else "") + "No puedo diagnosticar. Puedo ayudarte a organizar s?ntomas y preparar preguntas para un profesional."
+        result.message = (result.message or "") + (" " if result.message else "") + "No puedo diagnosticar. Puedo ayudarte a organizar síntomas y preparar preguntas para un profesional."
     if PRESCRIPTION_REQUEST.search(text or ""):
         result.blocked_reason = "prescription_request"
         result.message = (result.message or "") + (" " if result.message else "") + "No puedo recetar ni indicar dosis. Consulta a un profesional de salud."

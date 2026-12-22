@@ -12,8 +12,20 @@ export default function CheckinPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<any>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [docType, setDocType] = useState('cita_medica');
+  const [uploading, setUploading] = useState(false);
+  const [uploadMsg, setUploadMsg] = useState('');
+  const [docs, setDocs] = useState<any[]>([]);
 
-  useEffect(() => { if (!getToken()) router.replace('/login'); }, [router]);
+  async function loadDocs() {
+    try { setDocs(await apiFetch('/api/documents')); } catch { /* ignore */ }
+  }
+
+  useEffect(() => {
+    if (!getToken()) { router.replace('/login'); return; }
+    loadDocs();
+  }, [router]);
 
   function set<K extends string>(k: K, v: any) { setForm((p: any) => ({ ...p, [k]: v })); }
 
@@ -33,19 +45,36 @@ export default function CheckinPage() {
     finally { setLoading(false); }
   }
 
+  async function uploadDocument(e: React.FormEvent) {
+    e.preventDefault();
+    if (!file) return;
+    setUploading(true); setUploadMsg(''); setError('');
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('doc_type', docType);
+      const doc = await apiFetch('/api/documents/upload', { method: 'POST', body: fd });
+      setUploadMsg(`Documento subido: ${doc.filename}`);
+      setFile(null);
+      (e.target as HTMLFormElement).reset();
+      await loadDocs();
+    } catch (err: any) { setError(err.message); }
+    finally { setUploading(false); }
+  }
+
   return (
     <div>
       <Nav />
       <h1>Check-in de malestares</h1>
-      <p className="muted">Registro estructurado (demo). No es diagnóstico ni reemplaza atención médica.</p>
+      <p className="muted">Registro estructurado (demo). No es diagn?stico ni reemplaza atenci?n m?dica.</p>
       {error && <div className="alert">{error}</div>}
-      {result?.alert && <div className="alert"><strong>Alerta:</strong> {result.alert.message}<br />Señales: {result.alert.red_flags?.join(', ')}</div>}
+      {result?.alert && <div className="alert"><strong>Alerta:</strong> {result.alert.message}<br />Se?ales: {result.alert.red_flags?.join(', ')}</div>}
       {result?.notice && !result?.alert && <div className="notice">{result.notice}</div>}
-      <div className="card">
+      <div className="card" style={{ marginBottom: 16 }}>
         <form onSubmit={submit}>
           <div className="grid grid-2">
             <div className="field">
-              <label>Síntoma principal *</label>
+              <label>S?ntoma principal *</label>
               <input value={form.main_symptom} onChange={e=>set('main_symptom', e.target.value)} required placeholder="Ej: dolor de cabeza" />
             </div>
             <div className="field">
@@ -53,24 +82,24 @@ export default function CheckinPage() {
               <input type="number" min={0} max={10} value={form.intensity} onChange={e=>set('intensity', e.target.value)} required />
             </div>
             <div className="field">
-              <label>Duración / frecuencia</label>
-              <input value={form.duration_text} onChange={e=>set('duration_text', e.target.value)} placeholder="Ej: 2 días, intermitente" />
+              <label>Duraci?n / frecuencia</label>
+              <input value={form.duration_text} onChange={e=>set('duration_text', e.target.value)} placeholder="Ej: 2 d?as, intermitente" />
             </div>
             <div className="field">
-              <label>Síntomas asociados</label>
-              <input value={form.associated_symptoms} onChange={e=>set('associated_symptoms', e.target.value)} placeholder="Ej: náuseas, fatiga" />
+              <label>S?ntomas asociados</label>
+              <input value={form.associated_symptoms} onChange={e=>set('associated_symptoms', e.target.value)} placeholder="Ej: n?useas, fatiga" />
             </div>
             <div className="field">
-              <label>Calidad de sueño (0-10)</label>
+              <label>Calidad de sue?o (0-10)</label>
               <input type="number" min={0} max={10} value={form.sleep_quality} onChange={e=>set('sleep_quality', e.target.value)} />
             </div>
             <div className="field">
-              <label>Ánimo (0-10)</label>
+              <label>?nimo (0-10)</label>
               <input type="number" min={0} max={10} value={form.mood} onChange={e=>set('mood', e.target.value)} />
             </div>
           </div>
           <div className="field">
-            <label>Medicación tomada (si aplica)</label>
+            <label>Medicaci?n tomada (si aplica)</label>
             <input value={form.medication} onChange={e=>set('medication', e.target.value)} placeholder="Ej: paracetamol (no indicar dosis recomendada por el sistema)" />
           </div>
           <div className="field">
@@ -79,6 +108,47 @@ export default function CheckinPage() {
           </div>
           <button className="btn" disabled={loading} type="submit">{loading ? 'Guardando...' : 'Guardar check-in'}</button>
         </form>
+      </div>
+
+      <div className="card">
+        <h3>Adjuntar documento m?dico (PDF)</h3>
+        <p className="muted small">Opcional. Sube citas m?dicas o resultados para tener antecedentes (datos demo). El texto se extrae para referencia.</p>
+        {uploadMsg && <div className="notice">{uploadMsg}</div>}
+        <form onSubmit={uploadDocument}>
+          <div className="grid grid-2">
+            <div className="field">
+              <label>Tipo de documento</label>
+              <select value={docType} onChange={e=>setDocType(e.target.value)}>
+                <option value="cita_medica">Cita m?dica</option>
+                <option value="resultado_laboratorio">Resultado de laboratorio</option>
+                <option value="receta">Receta / indicaci?n</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div className="field">
+              <label>Archivo PDF</label>
+              <input type="file" accept="application/pdf,.pdf" onChange={e=>setFile(e.target.files?.[0] || null)} />
+            </div>
+          </div>
+          <button className="btn secondary" disabled={uploading || !file} type="submit">{uploading ? 'Subiendo...' : 'Subir PDF'}</button>
+        </form>
+
+        <h4 style={{ marginTop: 18 }}>Documentos subidos</h4>
+        {docs.length === 0 ? <p className="muted small">No hay documentos.</p> : (
+          <table>
+            <thead><tr><th>Fecha</th><th>Tipo</th><th>Archivo</th><th>Estado</th></tr></thead>
+            <tbody>
+              {docs.map((d) => (
+                <tr key={d.id}>
+                  <td>{new Date(d.created_at).toLocaleString()}</td>
+                  <td>{d.doc_type || '-'}</td>
+                  <td>{d.filename}</td>
+                  <td className="small muted">{d.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </div>
   );

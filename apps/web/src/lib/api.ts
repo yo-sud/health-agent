@@ -23,10 +23,11 @@ export function getUser() {
 
 export async function apiFetch(path: string, options: RequestInit = {}) {
   const token = getToken();
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
     ...(options.headers as Record<string, string> || {}),
   };
+  if (!isFormData) headers['Content-Type'] = headers['Content-Type'] || 'application/json';
   if (token) headers['Authorization'] = `Bearer ${token}`;
   const res = await fetch(`${API_URL}${path}`, { ...options, headers });
   const text = await res.text();

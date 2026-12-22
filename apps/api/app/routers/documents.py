@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
+from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, Form
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from pypdf import PdfReader
@@ -11,12 +11,17 @@ router = APIRouter(prefix="/api/documents", tags=["documents"])
 
 
 @router.post("/upload", response_model=DocumentOut)
-async def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+async def upload_document(
+    file: UploadFile = File(...),
+    doc_type: str = Form("otro"),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     if not file.filename.lower().endswith('.pdf'):
         raise HTTPException(status_code=400, detail="Solo se permiten PDFs en el MVP")
     content = await file.read()
     if len(content) > 5 * 1024 * 1024:
-        raise HTTPException(status_code=400, detail="Archivo demasiado grande (máx 5MB)")
+        raise HTTPException(status_code=400, detail="Archivo demasiado grande (m?x 5MB)")
     text = ""
     try:
         import io
@@ -31,7 +36,7 @@ async def upload_document(file: UploadFile = File(...), db: Session = Depends(ge
     doc = Document(
         user_id=current_user.id,
         filename=file.filename,
-        doc_type="pdf",
+        doc_type=(doc_type or "otro")[:50],
         extracted_text=text[:20000] if text else None,
         status="processed" if text else "uploaded_no_text",
     )

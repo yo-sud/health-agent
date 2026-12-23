@@ -46,18 +46,30 @@ def call_gemini(api_key: str, model: str, n: int) -> list[dict]:
         "contents": [{"parts": [{"text": PROMPT.format(n=n)}]}],
         "generationConfig": {"temperature": 0.8, "maxOutputTokens": 4096, "responseMimeType": "application/json"},
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            data = json.loads(r.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", errors="ignore")[:400]
-        raise RuntimeError(f"HTTP {e.code} {e.reason}: {detail}") from None
+    payload = json.dumps(body).encode("utf-8")
+    last_err = None
+    for attempt in range(4):
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", errors="ignore")[:400]
+            last_err = RuntimeError(f"HTTP {e.code} {e.reason}: {detail}")
+            if e.code in (429, 500, 502, 503) and attempt < 3:
+                wait = 10 * (attempt + 1)
+                print(f"  reintentando en {wait}s (HTTP {e.code})...")
+                time.sleep(wait)
+                continue
+            raise last_err from None
+    else:
+        raise last_err
     text = data["candidates"][0]["content"]["parts"][0]["text"]
     # limpiar fences markdown y extraer JSON
     text = text.strip()

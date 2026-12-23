@@ -39,12 +39,16 @@ Responde SOLO con JSON valido (una lista), sin texto extra, con este formato:
 """
 
 
-def call_gemini(api_key: str, model: str, n: int) -> list[dict]:
+def call_gemini(api_key: str, model: str, n: int, timeout: float = 180, max_output_tokens: int = 4096) -> list[dict]:
     model = model.removeprefix("models/")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     body = {
         "contents": [{"parts": [{"text": PROMPT.format(n=n)}]}],
-        "generationConfig": {"temperature": 0.8, "maxOutputTokens": 4096, "responseMimeType": "application/json"},
+        "generationConfig": {
+            "temperature": 0.8,
+            "maxOutputTokens": max_output_tokens,
+            "responseMimeType": "application/json",
+        },
     }
     payload = json.dumps(body).encode("utf-8")
     last_err = None
@@ -56,15 +60,29 @@ def call_gemini(api_key: str, model: str, n: int) -> list[dict]:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 data = json.loads(r.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", errors="ignore")[:400]
             last_err = RuntimeError(f"HTTP {e.code} {e.reason}: {detail}")
+            # Algunos modelos no aceptan responseMimeType: reintentar sin el
+            if e.code == 400 and "responseMimeType" in detail and "responseMimeType" in body["generationConfig"]:
+                body["generationConfig"].pop("responseMimeType", None)
+                payload = json.dumps(body).encode("utf-8")
+                print("  reintentando sin responseMimeType...")
+                continue
             if e.code in (429, 500, 502, 503) and attempt < 3:
                 wait = 10 * (attempt + 1)
                 print(f"  reintentando en {wait}s (HTTP {e.code})...")
+                time.sleep(wait)
+                continue
+            raise last_err from None
+        except Exception as e:  # timeout / error de red
+            last_err = RuntimeError(f"Error de red/timeout: {e}")
+            if attempt < 3:
+                wait = 10 * (attempt + 1)
+                print(f"  reintentando en {wait}s ({last_err})...")
                 time.sleep(wait)
                 continue
             raise last_err from None
@@ -104,8 +122,10 @@ def main() -> None:
     ap.add_argument("--out", default="data/qa_gemini.txt", help="archivo de salida (.txt o .jsonl)")
     ap.add_argument("--n", type=int, default=60, help="pares por solicitud")
     ap.add_argument("--batches", type=int, default=4, help="cuantas solicitudes hacer")
-    ap.add_argument("--model", default="gemini-2.0-flash")
+    ap.add_argument("--model", default="gemini-3.1-flash-lite")
     ap.add_argument("--sleep", type=float, default=2.0)
+    ap.add_argument("--timeout", type=float, default=180.0)
+    ap.add_argument("--max-output-tokens", type=int, default=4096)
     args = ap.parse_args()
 
     api_key = os.getenv("GOOGLE_API_KEY")
@@ -118,7 +138,7 @@ def main() -> None:
     for i in range(args.batches):
         print(f"Lote {i+1}/{args.batches}...")
         try:
-            rows.extend(call_gemini(api_key, args.model, args.n))
+            rows.extend(call_gemini(api_key, args.model, args.n, args.timeout, args.max_output_tokens))
         except Exception as e:
             print("  error en lote:", e)
         time.sleep(args.sleep)

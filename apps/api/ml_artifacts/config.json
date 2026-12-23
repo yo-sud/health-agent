@@ -1,5 +1,5 @@
 {
-  "vocab_size": 926,
+  "vocab_size": 994,
   "block_size": 128,
   "d_model": 192,
   "n_heads": 4,

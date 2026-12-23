@@ -64,6 +64,7 @@ health-agent/
 
 ## Documentación
 
+- **PDF descargable:** [`docs/Health-Agent-Documentacion.pdf`](docs/Health-Agent-Documentacion.pdf) (17 páginas, toda la documentación compilada). Para regenerarlo: `pip install fpdf2 && python docs/build_pdf.py`.
 - [Guía de uso de la web](docs/USO.md)
 - [Arquitectura y modelo de datos](docs/ARQUITECTURA.md)
 - [Referencia de la API](docs/API.md)

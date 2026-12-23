@@ -17,7 +17,14 @@ RED_FLAG_PATTERNS = [
 ]
 
 DIAGNOSIS_REQUEST = re.compile(r"diagn[oó]stic|qu[eé] enfermedad tengo|qu[eé] tengo|tengo\s+\w+\?", re.I)
-PRESCRIPTION_REQUEST = re.compile(r"recet|que medicamento debo tomar|dosis|pastilla debo", re.I)
+# Intencion de pedir receta/dosis (entrada del usuario). Evitar falsos positivos con "no receta".
+PRESCRIPTION_REQUEST = re.compile(
+    r"que medicamento (debo|puedo|tengo que) tomar"
+    r"|\bqu[e?]\s+(me\s+)?(recetas?|medicamento|medicamentos|pastillas?|dosis|tomar)\b"
+    r"|\b(me\s+puedes\s+recetar|puedes\s+recetarme|rec[e?]tame|recetame|recetarme|me\s+recet[aeo]\w*|te\s+receto|dame\s+una\s+receta|necesito\s+una\s+receta)\b"
+    r"|\b(d[o?]sis\s+de|cu[a?]ntas?\s+pastillas?|cuantas?\s+pastillas?)\b",
+    re.I,
+)
 
 URGENT_MESSAGE = (
     "Se detectaron posibles señales de alarma. Esta herramienta NO puede evaluar urgencias. "

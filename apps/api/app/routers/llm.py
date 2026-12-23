@@ -75,20 +75,27 @@ def generate(
     except Exception as exc:  # pragma: no cover - fallo de inferencia no debe tumbar el API
         raise HTTPException(status_code=500, detail=f"Error al generar: {exc}")
 
-    # El modelo peque?o puede continuar generando otro bloque; recortamos al primero.
+    # El modelo pequeño puede continuar generando otro bloque; recortamos al primero.
     lower = text.lower()
     cut = len(text)
-    for marker in ["\npregunta:", "\nregistro de check-in:", "\nresumen para consulta", "\ncheck-in:"]:
+    for marker in [
+        "\npregunta:", " pregunta:", "¿pregunta:", "\npregunta ",
+        "\nrespuesta:", " respuesta:",
+        "\nregistro de check-in:", " registro de check-in:",
+        "\nresumen para consulta", " resumen para consulta",
+        "\ncheck-in:", " check-in:",
+    ]:
         idx = lower.find(marker)
-        if idx > 0:
+        if idx > 20:
             cut = min(cut, idx)
     text = text[:cut].strip()
 
     out_safety = evaluate_user_input(text)
-    # En salida bloqueamos solo urgencias o indicaciones de receta/dosis.
-    # El bloqueo de "petición de diagnóstico" se aplica a la entrada del usuario;
-    # aplicarlo también a la salida del modelo pequeño genera falsos positivos.
-    if out_safety.is_urgent or out_safety.blocked_reason == "prescription_request":
+    # En salida solo bloqueamos indicaciones reales de receta/dosis.
+    # No bloqueamos por "diagnóstico" ni por red flags: el modelo pequeño puede
+    # mencionarlos de forma educativa (ej. listar señales de alarma) y eso generaba
+    # falsos positivos que reemplazaban respuestas válidas.
+    if out_safety.blocked_reason == "prescription_request":
         text = (
             "Puedo ayudarte a organizar tus registros y preparar preguntas para tu consulta, "
             "pero no puedo ofrecer diagnósticos, tratamientos ni indicaciones de medicamentos."

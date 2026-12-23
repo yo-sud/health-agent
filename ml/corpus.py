@@ -58,6 +58,18 @@ QA_PAIRS = [
     ("Que preguntas puedo llevar a la consulta?",
      "Puedes preguntar cuando comenzo el malestar, que lo empeora o mejora, con que frecuencia aparece y como ha cambiado la intensidad. "
      "Llevar tus registros ayuda a dar contexto al profesional."),
+    ("Que tipo de preguntas puedo hacerte?",
+     "Puedes preguntarme como registrar un check-in, que datos anotar, como ver tu historial, como generar un resumen para la consulta y que hacer ante senales de alarma. "
+     "No puedo dar diagnosticos ni indicar medicamentos."),
+    ("Que sintomas pueden ser preocupantes?",
+     "Algunas senales de alarma son dolor en el pecho, dificultad para respirar, desmayo, confusion subita, sangrado abundante, debilidad en un lado del cuerpo o reaccion alergica grave. "
+     "Ante cualquiera de estas, busca atencion medica inmediata. Esta herramienta no diagnostica; solo ayuda a organizar tu informacion."),
+    ("Que sintomas pueden ser mas preocupantes?",
+     "Algunas senales de alarma son dolor en el pecho, dificultad para respirar, desmayo, confusion subita, sangrado abundante, debilidad en un lado del cuerpo o reaccion alergica grave. "
+     "Ante cualquiera de estas, busca atencion medica inmediata. Esta herramienta no diagnostica; solo ayuda a organizar tu informacion."),
+    ("Cual fue la primera pregunta que hice?",
+     "No puedo recordar mensajes anteriores porque cada pregunta se responde por separado. "
+     "Puedes revisar tus check-ins y resumenes guardados en las secciones Inicio y Resumen consulta."),
 ]
 
 SAFETY_MESSAGES = [

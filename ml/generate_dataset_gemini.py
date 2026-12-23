@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -39,10 +40,11 @@ Responde SOLO con JSON valido (una lista), sin texto extra, con este formato:
 
 
 def call_gemini(api_key: str, model: str, n: int) -> list[dict]:
+    model = model.removeprefix("models/")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     body = {
         "contents": [{"parts": [{"text": PROMPT.format(n=n)}]}],
-        "generationConfig": {"temperature": 0.8, "maxOutputTokens": 4096},
+        "generationConfig": {"temperature": 0.8, "maxOutputTokens": 4096, "responseMimeType": "application/json"},
     }
     req = urllib.request.Request(
         url,
@@ -50,8 +52,12 @@ def call_gemini(api_key: str, model: str, n: int) -> list[dict]:
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.loads(r.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", errors="ignore")[:400]
+        raise RuntimeError(f"HTTP {e.code} {e.reason}: {detail}") from None
     text = data["candidates"][0]["content"]["parts"][0]["text"]
     # limpiar fences markdown y extraer JSON
     text = text.strip()
@@ -86,7 +92,7 @@ def main() -> None:
     ap.add_argument("--out", default="data/qa_gemini.txt", help="archivo de salida (.txt o .jsonl)")
     ap.add_argument("--n", type=int, default=60, help="pares por solicitud")
     ap.add_argument("--batches", type=int, default=4, help="cuantas solicitudes hacer")
-    ap.add_argument("--model", default="gemini-1.5-flash")
+    ap.add_argument("--model", default="gemini-2.0-flash")
     ap.add_argument("--sleep", type=float, default=2.0)
     args = ap.parse_args()
 

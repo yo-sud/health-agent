@@ -33,7 +33,7 @@ REGLAS ESTRICTAS:
 
 Responde SOLO con JSON valido (una lista), sin texto extra, con este formato:
 [
-  {"pregunta": "...", "respuesta": "..."}
+  {{"pregunta": "...", "respuesta": "..."}}
 ]
 """
 
@@ -53,10 +53,32 @@ def call_gemini(api_key: str, model: str, n: int) -> list[dict]:
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.loads(r.read().decode("utf-8"))
     text = data["candidates"][0]["content"]["parts"][0]["text"]
-    # extraer JSON de la respuesta
+    # limpiar fences markdown y extraer JSON
+    text = text.strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        lines = [ln for ln in lines if not ln.strip().startswith("```")]
+        text = "\n".join(lines).strip()
     start = text.find("[")
     end = text.rfind("]") + 1
-    return json.loads(text[start:end])
+    if start == -1 or end <= start:
+        raise ValueError(f"No se encontro JSON en la respuesta: {text[:200]}")
+    items = json.loads(text[start:end])
+    # normalizar: aceptar lista directa o dict con lista adentro
+    if isinstance(items, dict):
+        for v in items.values():
+            if isinstance(v, list):
+                items = v
+                break
+    clean = []
+    for it in items if isinstance(items, list) else []:
+        if not isinstance(it, dict):
+            continue
+        q = str(it.get("pregunta") or it.get("question") or it.get("q") or "").strip()
+        a = str(it.get("respuesta") or it.get("answer") or it.get("a") or "").strip()
+        if q and a:
+            clean.append({"pregunta": q, "respuesta": a})
+    return clean
 
 
 def main() -> None:

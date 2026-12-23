@@ -1,88 +1,95 @@
 ﻿# Health Agent
-MVP desplegable de un agente de apoyo en salud (no diagnóstico), orientado a demostrar capacidades de agentes en un escenario realista.
 
-## Alcance
-- Multiusuario con login (roles: `usuario`, `admin`).
-- Datos demo/sintéticos (no datos reales de salud).
-- Check-in de malestares + historial/tendencia.
-- Resumen para preparación de consulta.
-- Guardrails: no diagnóstico/no receta + detección de señales de alarma.
-- Listo para desplegar en **Vercel (front)** + **Render (API)** + **Neon (Postgres)**.
+Asistente web de **apoyo en salud (no diagnóstico)** para registrar malestares, revisar tendencias y preparar un resumen para la consulta médica. Incluye además un **mini-LLM entrenado desde cero** que responde preguntas breves del dominio en el chat.
+
+> Demostración con datos sintéticos: no diagnostica, no receta y no sustituye la evaluación de un profesional de salud. Ante señales de alarma recomienda atención médica inmediata.
+
+## En producción
+
+| Servicio | URL |
+| --- | --- |
+| Web (Next.js en Vercel) | https://health-agent-beryl.vercel.app/ |
+| API (FastAPI en Render) | https://health-agent-api.onrender.com |
+| Health check | https://health-agent-api.onrender.com/health |
+| Estado del mini-LLM | https://health-agent-api.onrender.com/api/llm/status |
+
+**Cuentas demo** (creadas automáticamente al iniciar la API):
+
+| Rol | Email | Contraseña |
+| --- | --- | --- |
+| `usuario` | `demo@healthagent.com` | `Demo1234!` |
+| `admin` | `admin@healthagent.com` | `Demo1234!` |
+
+En la pantalla de login también está el botón **“Entrar con cuenta demo”**.
+
+## Qué incluye
+
+- **Multiusuario**: registro/login con JWT; cada usuario solo ve sus propios datos (`user_id`).
+- **Check-in**: síntoma principal, intensidad 0–10, duración, síntomas asociados, sueño, ánimo, notas y detección de señales de alarma.
+- **Historial y tendencias**: últimos check-ins, intensidad promedio, máximo/mínimo y síntomas frecuentes.
+- **Resumen para consulta**: generación a partir de los check-ins del periodo elegido + historial de resúmenes con vista completa.
+- **Documentos PDF**: carga de PDF (máx. 5 MB, hasta 10 páginas) con extracción de texto y vista del texto extraído.
+- **Guardrails**: bloqueo de pedidos de diagnóstico/receta y escalamiento ante señales de alarma o intensidad 9–10.
+- **Mini-LLM propio**: tokenizador BPE + decoder-transformer entrenados desde cero en Colab, servidos en Render con NumPy puro (`/chat`, `/api/llm/*`).
+- **Dataset opcional con Gemini**: usado **únicamente** para generar datos de entrenamiento del mini-LLM; nunca para responder el chat.
 
 ## Estructura
+
 ```text
 health-agent/
   apps/
-    api/   # FastAPI
-    web/   # Next.js
-  ml/      # Mini-LLM entrenado desde cero (Colab -> Render)
-  db/
-    schema.sql
+    api/                 # FastAPI (Render)
+      app/
+        main.py          # app, CORS, seed de usuarios demo, routers
+        core/            # config, DB, JWT, inferencia NumPy del mini-LLM
+        models/          # SQLAlchemy + Pydantic
+        agents/          # check-in, resumen, orquestador, safety/guardrails
+        routers/         # auth, checkins, consult, agent, documents, reminders, llm
+      ml_artifacts/      # config.json, tokenizer.json, weights.npz (misma corrida)
+      requirements.txt
+      .python-version    # 3.12.7
+    web/                 # Next.js 14 (Vercel)
+      src/app/           # login, dashboard, checkin, consulta, chat
+      src/components/    # navegación
+      src/lib/api.ts     # cliente HTTP con JWT
+  ml/                    # Mini-LLM desde cero (entrenamiento en Colab)
+    tokenizer.py, model.py, corpus.py, config.py, train.py
+    generate_dataset_gemini.py
+    notebooks/entrenar_mini_llm.ipynb
+    artifacts/           # salida local/Colab del entrenamiento
+  db/schema.sql          # esquema Postgres (Neon)
+  docs/                  # documentación detallada
   .env.example
 ```
 
-## Despliegue
+## Documentación
 
-### 1) Base de datos (Neon)
-1. Crea un proyecto Postgres en Neon.
-2. Copia la `DATABASE_URL`.
-3. Ejecuta `db/schema.sql` en el SQL editor de Neon (o con psql).
+- [Guía de uso de la web](docs/USO.md)
+- [Arquitectura y modelo de datos](docs/ARQUITECTURA.md)
+- [Referencia de la API](docs/API.md)
+- [Despliegue (Neon + Render + Vercel)](docs/DESPLIEGUE.md)
+- [Mini-LLM desde cero y dataset con Gemini](docs/MINI_LLM_Y_GEMINI.md)
+- [Guía corta del módulo `ml/`](ml/README.md)
 
-### 2) Backend (Render)
-- Tipo: Web Service
-- Root Directory: `apps/api`
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-- Env vars:
-  - `DATABASE_URL` = cadena de Neon
-  - `JWT_SECRET` = una clave larga aleatoria
-  - `CORS_ORIGINS` = `https://TU-APP.vercel.app,http://localhost:3000`
-  - `APP_ENV` = `production`
+## Despliegue rápido
 
-### 3) Frontend (Vercel)
-- Root Directory: `apps/web`
-- Framework: Next.js
-- Env var:
-  - `NEXT_PUBLIC_API_URL` = `https://TU-API.onrender.com`
+1. **Neon**: crea el proyecto Postgres y ejecuta `db/schema.sql`.
+2. **Render** (`Root Directory: apps/api`):
+   - Build: `pip install -r requirements.txt`
+   - Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - Env: `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS=https://health-agent-beryl.vercel.app,http://localhost:3000`, `APP_ENV=production`
+3. **Vercel** (`Root Directory: apps/web`):
+   - Env: `NEXT_PUBLIC_API_URL=https://health-agent-api.onrender.com` (sin `/` al final)
 
-## CORS (importante)
-El navegador llama de Vercel -> Render (orígenes distintos). Configura `CORS_ORIGINS` en Render con el dominio exacto de Vercel.
-No uses `*` en producción. Verifica preflight:
+Detalles y verificación de CORS en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
-```bash
-curl -i -X OPTIONS https://TU-API.onrender.com/api/checkins \
-  -H "Origin: https://TU-APP.vercel.app" \
-  -H "Access-Control-Request-Method: POST"
-```
+## Mini-LLM en dos líneas
 
-## Desarrollo local
-### API
-```bash
-cd apps/api
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env  # ajustar valores
-uvicorn app.main:app --reload --port 8000
-```
+Entrena en Colab GPU con `ml/notebooks/entrenar_mini_llm.ipynb` → descarga `config.json`, `tokenizer.json`, `weights.npz` de **la misma corrida** → reemplaza `apps/api/ml_artifacts/` → push → **Redeploy en Render**. Opcionalmente genera datos extra con `ml/generate_dataset_gemini.py` (Gemini solo para entrenar). Ver [docs/MINI_LLM_Y_GEMINI.md](docs/MINI_LLM_Y_GEMINI.md).
 
-### Web
-```bash
-cd apps/web
-npm install
-copy .env.example .env.local
-npm run dev
-```
+## Seguridad y alcance
 
-## Mini-LLM desde cero (opcional)
-El módulo `ml/` contiene un modelo de lenguaje pequeño entrenado desde cero (tokenizador BPE + decoder-transformer propio) en **Google Colab con GPU gratuita**, exportado a `weights.npz` y servido en Render con **NumPy puro** (`/api/llm/generate`, pantalla `/chat`).
-
-- Ver guía completa: `ml/README.md` y el notebook `ml/notebooks/entrenar_mini_llm.ipynb`.
-- Sin pesos cargados, el API sigue funcionando normalmente y `/api/llm/status` lo indica.
-- Alcance: demostración educativa de un LLM propio; no reemplaza a modelos comerciales ni emite juicios clínicos.
-
-## Nota de seguridad (salud)
-- Usa datos demo/sintéticos (no datos reales de salud).
-- No diagnostica ni receta.
-- Ante señales de alarma, recomienda atención médica urgente.
-- No incluir detalles clínicos sensibles en correos o títulos de calendario.
+- Usa **solo datos de demostración**, no información clínica real.
+- El modelo es pequeño (~2–4 M parámetros) y generativo por predicción de siguiente token: puede ser repetitivo o impreciso.
+- El chat es orientativo y aplica guardrails de entrada y salida; no emite diagnósticos, tratamientos ni dosis.
+- La API key de Google (`GOOGLE_API_KEY`) se usa solo al generar datos de entrenamiento y **nunca** se guarda en el repositorio ni en variables de entorno de producción.

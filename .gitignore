@@ -22,3 +22,8 @@ Thumbs.db
 # artefactos temporales de entrenamiento (los pesos si se versionan para Render)
 ml/artifacts/corpus_preview.txt
 ml/artifacts/sample.txt
+
+# datasets generados para entrenamiento (no versionar)
+data/
+ml/data/
+*.npz.tmp

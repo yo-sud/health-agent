@@ -1,0 +1,164 @@
+﻿Pregunta: ¿Qué es el dengue según la orientación de salud pública?
+Respuesta: El dengue es una infección viral que se transmite por la picadura de mosquitos infectados, sobre todo Aedes aegypti. Muchas personas no presentan síntomas, pero otras pueden tener fiebre y malestar general. Esta información es orientativa; ante dudas o síntomas, consulta a un profesional de salud. (Fuente: OMS/OPS)
+
+Pregunta: ¿Cuáles son síntomas frecuentes del dengue?
+Respuesta: Pueden aparecer fiebre, dolor de cabeza, dolor detrás de los ojos, dolores musculares o articulares, náuseas y sarpullido. Los síntomas varían entre personas y no permiten confirmar por sí solos una enfermedad. Si te sientes mal, busca valoración de un servicio de salud. (Fuente: OMS/OPS)
+
+Pregunta: ¿Cuáles son señales de alarma del dengue que requieren atención inmediata?
+Respuesta: Algunas señales de alarma incluyen dolor abdominal intenso y continuo, vómitos persistentes, sangrado de encías o nariz, cansancio extremo, inquietud o dificultad para respirar. Ante cualquiera de estas señales busca atención médica inmediata o acude a urgencias. Esta orientación no reemplaza la evaluación profesional. (Fuente: OMS/OPS)
+
+Pregunta: ¿Qué debo hacer si tengo fiebre y vivo en una zona con dengue?
+Respuesta: Registra tus síntomas, la fecha de inicio y la temperatura si puedes medirla, y acude a un establecimiento de salud para orientación. Evita automedicarte y busca atención inmediata si aparecen señales de alarma como dolor abdominal intenso o sangrado. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Cómo puedo ayudar a prevenir el dengue en casa?
+Respuesta: Elimina recipientes con agua estancada, tapa tanques y depósitos, y limpia objetos que puedan acumular agua como macetas o llantas. También usa medidas de protección contra picaduras, como ropa que cubra la piel y mosquiteros. Estas medidas complementan las acciones de salud pública. (Fuente: OMS/OPS/MINSA)
+
+Pregunta: ¿Cómo me protejo de las picaduras de mosquito?
+Respuesta: Usa ropa que cubra brazos y piernas, mosquiteros en puertas y ventanas, y repelente según indicaciones del producto. Procura especial cuidado al amanecer y atardecer, cuando algunos mosquitos son más activos. Si tienes síntomas después de picaduras, consulta a un servicio de salud. (Fuente: OMS/OPS)
+
+Pregunta: ¿El dengue se transmite de persona a persona?
+Respuesta: El dengue se transmite principalmente por la picadura de mosquitos infectados, no por contacto cotidiano como hablar o abrazar. Por eso es importante controlar criaderos de mosquitos y protegerse de picaduras. Para información local, sigue las recomendaciones de tu autoridad de salud. (Fuente: OMS/OPS)
+
+Pregunta: ¿Qué debo anotar si tuve síntomas que podrían ser dengue?
+Respuesta: Anota fecha de inicio, fiebre, dolores, sarpullido, vómitos, sangrado o cualquier señal de alarma, además de viajes recientes. Lleva este registro a tu consulta para que el personal de salud tenga contexto. No uses esta información para autodiagnosticarte. (Fuente: OPS/MINSA)
+
+Pregunta: ¿Cuándo debo ir a urgencias por un malestar general?
+Respuesta: Debes buscar atención médica inmediata si hay dificultad para respirar, dolor en el pecho, confusión, desmayo, sangrado importante, convulsiones o empeoramiento rápido. Ante señales graves, no esperes a que pasen solas. Esta app solo ayuda a organizar información. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Por qué es importante el lavado de manos?
+Respuesta: Lavarse las manos con agua y jabón ayuda a reducir la transmisión de gérmenes que pueden causar enfermedades. Es una medida sencilla de prevención para el hogar y la comunidad. Hazlo antes de comer, después de ir al baño y al llegar a casa. (Fuente: MINSA/OMS)
+
+Pregunta: ¿Cuándo debo lavarme las manos?
+Respuesta: Lávate las manos antes de preparar o comer alimentos, antes y después de atender a alguien enfermo, después de ir al baño y después de tocar basura o superficies sucias. También al llegar a casa y después de toser o estornudar. Es una medida preventiva recomendada por autoridades de salud. (Fuente: MINSA/OMS)
+
+Pregunta: ¿Cuál es la forma correcta de lavarse las manos?
+Respuesta: Moja las manos, aplica jabón, frota palmas, dorso, entre dedos y uñas por al menos 20 segundos, enjuaga y seca con una toalla limpia. Si no hay agua y jabón, puedes usar alcohol en gel como alternativa temporal. Esta práctica ayuda a prevenir infecciones. (Fuente: MINSA/OMS)
+
+Pregunta: ¿Qué debo llevar a una consulta médica?
+Respuesta: Lleva un resumen con tus síntomas, fechas, intensidad, medicamentos que ya usas, alergias conocidas y preguntas importantes. También puede ayudar llevar resultados o documentos previos. Esto facilita la comunicación con el profesional de salud. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Cómo preparo un resumen de síntomas para la consulta?
+Respuesta: Incluye el motivo principal, cuándo empezó, cómo cambió con el tiempo, qué lo mejora o empeora y qué señales te preocuparon. Usa un lenguaje claro y ordenado por fechas. El resumen es orientativo y no reemplaza la evaluación clínica. (Fuente: OPS/OMS)
+
+Pregunta: ¿Qué información es útil en un check-in de salud?
+Respuesta: Es útil registrar síntoma principal, intensidad de 0 a 10, duración, sueño, ánimo, medicación habitual y notas de contexto. Estos datos ayudan a ver tendencias y preparar una conversación con el profesional de salud. No ingreses datos clínicos reales si estás usando una demo. (Fuente: MINSA/OPS)
+
+Pregunta: ¿Para qué sirve registrar mis síntomas cada día?
+Respuesta: Registrar síntomas permite identificar patrones, cambios de intensidad y posibles desencadenantes. Esa información puede ser útil para una consulta médica y para el seguimiento personal. No sirve para autodiagnosticarse ni reemplazar atención profesional. (Fuente: OMS/OPS)
+
+Pregunta: ¿Qué hago si mis síntomas empeoran rápidamente?
+Respuesta: Si notas un empeoramiento rápido, dificultad para respirar, dolor torácico, confusión o sangrado, busca atención médica inmediata. No esperes a la próxima cita si hay señales de alarma. En una emergencia, contacta a los servicios locales de urgencia. (Fuente: OMS)
+
+Pregunta: ¿Qué señales de alarma generales no debo ignorar?
+Respuesta: No ignores dolor de pecho, dificultad para respirar, desmayo, confusión súbita, debilidad en un lado del cuerpo, sangrado abundante o convulsiones. Estas señales pueden requerir atención urgente. Acude al servicio de emergencia más cercano. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Puedo usar esta app para saber qué enfermedad tengo?
+Respuesta: No. Esta herramienta solo ayuda a registrar síntomas, ver tendencias y preparar un resumen orientativo para la consulta. No diagnostica, no receta medicamentos y no sustituye la evaluación de un profesional de salud. (Fuente: MINSA/OMS)
+
+Pregunta: ¿Puedo pedir medicamentos por esta app?
+Respuesta: No. La app no recomienda medicamentos, dosis ni tratamientos. Si necesitas indicaciones sobre medicación, consulta a un profesional de salud o farmacéutico según corresponda. En caso de síntomas graves, busca atención inmediata. (Fuente: MINSA/OMS)
+
+Pregunta: ¿Qué es una señal de alarma?
+Respuesta: Una señal de alarma es un síntoma o cambio que puede indicar un problema grave y requiere atención médica inmediata. Ejemplos incluyen dificultad respiratoria, dolor de pecho o sangrado abundante. Ante una señal de alarma, acude a urgencias. (Fuente: OMS/OPS)
+
+Pregunta: ¿Cómo puedo organizar mis notas antes de ir al doctor?
+Respuesta: Ordena tus notas por fecha: qué sentiste, cuánto duró, qué tan intenso fue y si hubo algo que lo alivió o empeoró. También anota preguntas que quieras hacer en la consulta. Llevar esta información ayuda a aprovechar mejor el tiempo con el profesional. (Fuente: OMS)
+
+Pregunta: ¿Qué debo hacer si tuve contacto con una persona con enfermedad contagiosa?
+Respuesta: Sigue las recomendaciones de la autoridad de salud local, observa si aparecen síntomas y mantén medidas de higiene como lavado de manos. Si presentas malestar o perteneces a un grupo de riesgo, consulta con un servicio de salud. Evita autodiagnosticarte. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Sirve beber líquidos cuando tengo fiebre?
+Respuesta: Mantenerse hidratado suele ser importante cuando hay fiebre, salvo indicación médica distinta. Toma líquidos con frecuencia y observa señales de alarma como somnolencia intensa, vómitos persistentes o dificultad para respirar. Si tienes dudas, consulta a un profesional de salud. (Fuente: OMS/OPS)
+
+Pregunta: ¿Qué debo hacer si un niño tiene fiebre y se ve muy decaído?
+Respuesta: Si un niño con fiebre está muy decaído, respira con dificultad, no puede beber líquidos, tiene convulsiones o empeora rápido, busca atención médica inmediata. Registra los síntomas y la hora de inicio para informar al personal de salud. No uses esta app como diagnóstico. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Cómo puedo cuidar a un familiar enfermo en casa sin ponerme en riesgo?
+Respuesta: Lávate las manos con frecuencia, mantén ventilación cuando sea posible y evita compartir objetos personales. Observa los síntomas y busca orientación médica si empeoran o aparecen señales de alarma. Sigue las indicaciones de las autoridades sanitarias locales. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Qué debo registrar sobre mi sueño?
+Respuesta: Registra cuántas horas dormiste, si despertaste varias veces y cómo te sentiste al día siguiente. El sueño puede influir en tu bienestar y en cómo percibes los síntomas. Esta información es útil como contexto para una consulta. (Fuente: OMS)
+
+Pregunta: ¿Qué debo registrar sobre mi ánimo?
+Respuesta: Puedes anotar si te sentiste tranquilo, ansioso, triste o irritable, y qué situaciones pudieron influir. Llevar este registro ayuda a ver patrones con el tiempo. Si el malestar emocional es intenso o persistente, busca apoyo profesional. (Fuente: OMS)
+
+Pregunta: ¿Qué hago si me siento muy ansioso o triste por varios días?
+Respuesta: Habla con alguien de confianza y considera buscar apoyo de un profesional de salud. Si hay pensamientos de hacerte daño o no puedes mantenerte seguro, busca ayuda urgente de inmediato. Esta app no reemplaza atención en salud mental. (Fuente: OMS)
+
+Pregunta: ¿La app guarda datos reales de pacientes?
+Respuesta: No. Esta versión es una demostración y debe usarse solo con datos sintéticos o ficticios. No ingreses información clínica real ni datos personales sensibles. La finalidad es mostrar el flujo de registro y orientación. (Fuente: Proyecto/privacidad)
+
+Pregunta: ¿Qué tipo de datos no debo escribir en la demo?
+Respuesta: No escribas nombres completos reales, documentos de identidad, diagnósticos reales, resultados clínicos personales ni datos sensibles. Usa ejemplos ficticios para probar la aplicación. Esto protege tu privacidad y la de otras personas. (Fuente: Proyecto/privacidad)
+
+Pregunta: ¿Cómo puedo usar el resumen de consulta?
+Respuesta: Genera el resumen desde tus check-ins del periodo seleccionado y revísalo antes de tu cita. Úsalo como apoyo para explicar cómo evolucionaron tus síntomas. Recuerda que es un texto orientativo, no un diagnóstico. (Fuente: Proyecto/OMS)
+
+Pregunta: ¿Qué hago si tengo dolor de pecho?
+Respuesta: El dolor de pecho puede ser una señal de alarma. Busca atención médica inmediata o llama a los servicios de emergencia locales. No uses esta app para evaluar una urgencia. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Qué hago si tengo dificultad para respirar?
+Respuesta: La dificultad para respirar es una señal de alarma y requiere atención médica inmediata. Busca ayuda de urgencia o contacta a los servicios de emergencia. No esperes a que el síntoma pase sin evaluación. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Qué hago si una persona se desmaya?
+Respuesta: Si alguien se desmaya o pierde el conocimiento, busca atención médica inmediata y contacta a los servicios de emergencia. Mientras llega ayuda, mantén a la persona en un lugar seguro. Esta orientación no reemplaza atención profesional. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Qué hago si noto confusión súbita en alguien?
+Respuesta: La confusión súbita puede ser una señal grave. Busca atención médica inmediata o llama a emergencias. Registra la hora en que comenzó para informar al personal de salud. (Fuente: OMS)
+
+Pregunta: ¿Qué hago si hay sangrado abundante?
+Respuesta: Un sangrado abundante requiere atención médica inmediata. Busca ayuda urgente o contacta a los servicios de emergencia locales. No uses esta herramienta para manejar emergencias. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Puedo usar antibióticos por mi cuenta si tengo fiebre?
+Respuesta: No. Esta app no puede indicar medicamentos ni tratamientos, incluidos antibióticos. Si tienes fiebre o malestar, consulta a un profesional de salud para una evaluación adecuada. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Qué medidas generales ayudan cuando tengo un malestar leve?
+Respuesta: Descansa, mantente hidratado y observa cómo evolucionan los síntomas. Registra la información importante para compartirla en una consulta si es necesario. Si aparecen señales de alarma o el malestar empeora, busca atención médica. (Fuente: OMS)
+
+Pregunta: ¿Cómo ayuda el control de criaderos de mosquitos?
+Respuesta: Eliminar agua acumulada en recipientes reduce los lugares donde los mosquitos pueden reproducirse. Esto disminuye el riesgo de transmisión de enfermedades como el dengue. Es una acción preventiva importante en el hogar y la comunidad. (Fuente: OMS/OPS/MINSA)
+
+Pregunta: ¿Qué debo hacer después de una lluvia para prevenir dengue?
+Respuesta: Revisa patios, techos y jardines para vaciar o desechar recipientes con agua acumulada. Limpia y tapa los depósitos de agua. Estas acciones ayudan a evitar criaderos de mosquitos. (Fuente: OPS/MINSA)
+
+Pregunta: ¿Qué documentos puedo subir en la demo?
+Respuesta: Puedes subir PDFs de demostración, como una cita ficticia o un resultado sintético, para probar la extracción de texto. No subas documentos reales con datos personales o clínicos. La app solo muestra el texto extraído como referencia. (Fuente: Proyecto)
+
+Pregunta: ¿Qué hago si no entiendo un documento de salud?
+Respuesta: Puedes guardar las preguntas y términos que no entiendas para consultarlos con un profesional de salud. La app puede ayudarte a organizar esas dudas, pero no interpreta diagnósticos ni resultados clínicos. Para una explicación correcta, acude a tu consulta. (Fuente: OMS)
+
+Pregunta: ¿Cada cuánto debo hacer un check-in?
+Respuesta: Puedes hacerlo cuando notes un malestar o según la rutina que definas para seguimiento personal. Lo importante es registrar datos claros y consistentes, como intensidad y duración. Si hay señales de alarma, busca atención médica inmediata en lugar de solo registrar. (Fuente: Proyecto/OMS)
+
+Pregunta: ¿Qué diferencia hay entre urgencia y malestar leve?
+Respuesta: Un malestar leve puede observarse y registrarse, pero una urgencia incluye señales como dificultad para respirar, dolor de pecho, confusión o sangrado abundante. Ante una urgencia debes buscar atención inmediata. Si tienes duda, es más seguro consultar a un servicio de salud. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Por qué no debo autodiagnosticarme?
+Respuesta: Porque los síntomas pueden tener muchas causas y solo un profesional de salud puede evaluar adecuadamente tu caso. Autodiagnosticarse puede retrasar una atención necesaria o generar tratamientos inapropiados. Usa la app para organizar información, no para concluir diagnósticos. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Qué hago si tengo síntomas y estoy embarazada?
+Respuesta: Si estás embarazada y tienes síntomas o señales de alarma, consulta de inmediato con un servicio de salud. Lleva un registro de tus síntomas y antecedentes para la evaluación profesional. Esta app no brinda indicaciones médicas personalizadas. (Fuente: OMS/OPS)
+
+Pregunta: ¿Cómo puedo apoyar la prevención en mi comunidad?
+Respuesta: Puedes promover el lavado de manos, eliminar criaderos de mosquitos y compartir información oficial de salud. También es útil participar en campañas locales y ayudar a identificar acumulaciones de agua. La prevención comunitaria reduce riesgos para todos. (Fuente: MINSA/OPS)
+
+Pregunta: ¿Qué significa que la información sea orientativa?
+Respuesta: Significa que sirve para guiar acciones generales, como organizar síntomas o saber cuándo buscar ayuda. No reemplaza una evaluación médica individual ni una indicación profesional. Ante síntomas preocupantes, consulta a un servicio de salud. (Fuente: OMS)
+
+Pregunta: ¿Qué debo hacer si tengo dudas sobre una vacuna?
+Respuesta: Consulta fuentes oficiales y acude a un establecimiento de salud para recibir información actualizada y personalizada. Esta app no recomienda esquemas ni tratamientos. Usa canales oficiales como MINSA o tu centro de salud local. (Fuente: MINSA/OMS)
+
+Pregunta: ¿Cómo puedo describir mejor la intensidad de un síntoma?
+Respuesta: Usa la escala de 0 a 10, donde 0 es nada y 10 es el peor malestar imaginable. También describe cómo afecta tus actividades diarias. Esto ayuda a comparar cambios entre check-ins. (Fuente: OMS)
+
+Pregunta: ¿Qué hago si mi malestar dura varios días?
+Respuesta: Sigue registrando la evolución diaria y consulta a un profesional de salud si persiste, empeora o te preocupa. No esperes si aparecen señales de alarma. El registro ordenado ayudará a la evaluación. (Fuente: OMS/MINSA)
+
+Pregunta: ¿Qué información sobre medicación puedo anotar?
+Respuesta: Puedes anotar el nombre del medicamento que ya usas y cuándo lo tomaste, solo como registro personal. No uses la app para decidir dosis ni iniciar tratamientos. Para cualquier cambio de medicación, consulta a un profesional. (Fuente: MINSA/OMS)
+
+Pregunta: ¿Qué hago si olvidé registrar un síntoma?
+Respuesta: Regístralo lo antes posible e indica la fecha y hora aproximada en las notas. Es mejor un registro aproximado que perder la información. Mantén la honestidad y claridad en los datos. (Fuente: Proyecto)
+
+Pregunta: ¿Puedo compartir mi resumen con un profesional de salud?
+Respuesta: Sí. El resumen está pensado para ayudarte a comunicar tus síntomas y su evolución durante la consulta. Revisa que la información sea clara y completa. Recuerda que es un apoyo, no un diagnóstico. (Fuente: Proyecto/OMS)

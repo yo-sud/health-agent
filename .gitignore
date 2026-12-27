@@ -27,3 +27,8 @@ ml/artifacts/sample.txt
 data/
 ml/data/
 *.npz.tmp
+
+# dataset QA curado (mantener versionado)
+!ml/datasets/
+!ml/datasets/*.txt
+

@@ -33,8 +33,16 @@ Autenticación: contraseñas hasheadas con `pbkdf2_sha256`; tokens JWT HS256 (`J
 | `consult_summaries` | `user_id`, `period_days`, `summary_text`, `created_at` | Resúmenes generados para la consulta |
 | `documents` | `user_id`, `filename`, `doc_type`, `document_date`, `extracted_text`, `status` | PDFs cargados y texto extraído |
 | `reminders` | `user_id`, `kind`, `scheduled_at`, `timezone`, `channel`, `safe_label` | Contrato de recordatorios (scaffold, sin integración externa) |
+| `chat_conversations` | `user_id`, `title`, `status`, `tag`, `notes`, `created_at`, `updated_at` | Fichas del CRM del mini-LLM (`nuevo`, `en_seguimiento`, `pendiente`, `resuelto`) |
+| `chat_messages` | `conversation_id`, `role`, `content`, `blocked`, `source`, `created_at` | Historial de mensajes del usuario y respuestas del mini-LLM / guardrails |
 
-Índice: `idx_checkins_user_date (user_id, checkin_date desc)`.
+Índices: `idx_checkins_user_date (user_id, checkin_date desc)`, `idx_chat_conversations_user_updated (user_id, updated_at desc)` y `idx_chat_messages_conversation_created (conversation_id, created_at)`. Además, `create_all(checkfirst=True)` en el arranque de la API crea `chat_conversations` y `chat_messages` si aún no existen en Neon.
+
+## CRM del mini-LLM
+
+- En la interfaz `/chat` («Modelo y CRM») hay dos vistas: **Chat y seguimiento** (bandeja con buscador/filtros + chat con historial persistido + ficha CRM editable) y **Embudo CRM** (KPIs y tablero por estado).
+- Cada llamada a `/api/llm/generate` persiste el par pregunta/respuesta (también cuando responde el guardrail) en la conversación indicada o en una recién creada.
+- Aislamiento: `usuario` solo accede a sus conversaciones; `admin` accede a todas para gestión CRM (`/api/crm`), pero no escribe en el hilo de otro usuario.
 
 ## Guardrails (`apps/api/app/agents/safety.py`)
 

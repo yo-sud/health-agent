@@ -60,5 +60,34 @@ create table if not exists reminders (
   created_at timestamptz not null default now()
 );
 
--- Usuarios demo: se crean autom?ticamente al iniciar la API (seed) con password: Demo1234!
--- Tambi?n puedes crearlos manualmente desde /login (registro).
+-- CRM conversacional del mini-LLM (solo datos sintéticos de demostración).
+-- También se crean automáticamente al arrancar la API si no existen.
+create table if not exists chat_conversations (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  title varchar(120) not null default 'Nueva conversación',
+  status varchar(30) not null default 'nuevo' check (status in ('nuevo','en_seguimiento','pendiente','resuelto')),
+  tag varchar(40),
+  notes text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_chat_conversations_user_updated
+  on chat_conversations(user_id, updated_at desc);
+
+create table if not exists chat_messages (
+  id uuid primary key default gen_random_uuid(),
+  conversation_id uuid not null references chat_conversations(id) on delete cascade,
+  role varchar(20) not null check (role in ('user','assistant')),
+  content text not null,
+  blocked boolean not null default false,
+  source varchar(40) not null default 'mini-llm',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_chat_messages_conversation_created
+  on chat_messages(conversation_id, created_at);
+
+-- Usuarios demo: se crean automáticamente al iniciar la API (seed) con password: Demo1234!
+-- También puedes crearlos manualmente desde /login (registro).

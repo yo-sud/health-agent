@@ -31,6 +31,7 @@ En la pantalla de login también está el botón **“Entrar con cuenta demo”*
 - **Documentos PDF**: carga de PDF (máx. 5 MB, hasta 10 páginas) con extracción de texto y vista del texto extraído.
 - **Guardrails**: bloqueo de pedidos de diagnóstico/receta y escalamiento ante señales de alarma o intensidad 9–10.
 - **Mini-LLM propio**: tokenizador BPE + decoder-transformer entrenados desde cero en Colab, servidos en Render con NumPy puro (`/chat`, `/api/llm/*`).
+- **CRM de conversaciones del mini-LLM** (`/chat`, `/api/crm/*`): guarda el historial de chat en Neon, ficha de gestión con estado del embudo (`nuevo`, `en_seguimiento`, `pendiente`, `resuelto`), etiquetas y notas, tablero tipo kanban con KPIs y buscador. Cada usuario gestiona solo sus conversaciones; el rol `admin` puede ver y gestionar todas (`scope=all`). Se crean automáticamente las tablas y datos demo sintéticos al arrancar la API.
 - **Dataset opcional con Gemini**: usado **únicamente** para generar datos de entrenamiento del mini-LLM; nunca para responder el chat.
 
 ## Estructura
@@ -44,7 +45,8 @@ health-agent/
         core/            # config, DB, JWT, inferencia NumPy del mini-LLM
         models/          # SQLAlchemy + Pydantic
         agents/          # check-in, resumen, orquestador, safety/guardrails
-        routers/         # auth, checkins, consult, agent, documents, reminders, llm
+        routers/         # auth, checkins, consult, agent, documents, reminders, llm, crm
+        services/        # lógica compartida (conversaciones y seguimiento CRM)
       ml_artifacts/      # config.json, tokenizer.json, weights.npz (misma corrida)
       requirements.txt
       .python-version    # 3.12.7

@@ -1,5 +1,8 @@
-"""Generacion con el mini-LLM entrenado desde cero, con los mismos guardrails del agente."""
+"""Generacion con el mini-LLM entrenado desde cero, con guardrails y persistencia CRM."""
 from __future__ import annotations
+
+import uuid
+from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -10,6 +13,7 @@ from app.core.db import get_db
 from app.core.mini_llm import find_artifacts_dir, get_model
 from app.core.security import get_current_user
 from app.models.models import User
+from app.services.conversations import add_turn, get_or_create_for_turn
 
 router = APIRouter(prefix="/api/llm", tags=["llm"])
 
@@ -19,6 +23,7 @@ class GenerateRequest(BaseModel):
     max_new_tokens: int = Field(80, ge=10, le=120)
     temperature: float = Field(0.8, ge=0.0, le=1.2)
     top_k: int = Field(40, ge=0, le=100)
+    conversation_id: Optional[uuid.UUID] = None
 
 
 @router.get("/status")
@@ -32,29 +37,13 @@ def llm_status():
     }
 
 
-@router.post("/generate")
-def generate(
-    payload: GenerateRequest,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
+def _run_model_reply(payload: GenerateRequest) -> tuple[str, str, bool, list[str]]:
+    """Devuelve (reply, source, blocked, red_flags) aplicando guardrails de entrada y salida."""
     safety = evaluate_user_input(payload.prompt)
     if safety.is_urgent:
-        return {
-            "reply": safety.message,
-            "source": "guardrail",
-            "blocked": True,
-            "red_flags": safety.red_flags,
-            "disclaimer": DISCLAIMER,
-        }
+        return safety.message, "guardrail", True, list(safety.red_flags or [])
     if safety.blocked_reason:
-        return {
-            "reply": safety.message,
-            "source": "guardrail",
-            "blocked": True,
-            "red_flags": [],
-            "disclaimer": DISCLAIMER,
-        }
+        return safety.message, "guardrail", True, []
 
     model = get_model()
     if model is None:
@@ -93,21 +82,35 @@ def generate(
     out_safety = evaluate_user_input(text)
     # En salida solo bloqueamos indicaciones reales de receta/dosis.
     # No bloqueamos por "diagnóstico" ni por red flags: el modelo pequeño puede
-    # mencionarlos de forma educativa (ej. listar señales de alarma) y eso generaba
-    # falsos positivos que reemplazaban respuestas válidas.
+    # mencionarlos de forma educativa (ej. listar señales de alarma).
     if out_safety.blocked_reason == "prescription_request":
-        text = (
+        return (
             "Puedo ayudarte a organizar tus registros y preparar preguntas para tu consulta, "
             "pero no puedo ofrecer diagnósticos, tratamientos ni indicaciones de medicamentos."
-        )
-        source = "guardrail_output"
-    else:
-        source = "mini-llm"
+        ), "guardrail_output", False, []
+
+    return text, "mini-llm", False, []
+
+
+@router.post("/generate")
+def generate(
+    payload: GenerateRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    prompt = payload.prompt.strip()
+    reply, source, blocked, red_flags = _run_model_reply(payload)
+
+    conv = get_or_create_for_turn(db, payload.conversation_id, current_user, prompt)
+    add_turn(db, conv, prompt, reply, blocked=blocked, source=source)
+    db.commit()
 
     return {
-        "reply": text,
+        "reply": reply,
         "source": source,
-        "blocked": False,
-        "red_flags": [],
+        "blocked": blocked,
+        "red_flags": red_flags,
         "disclaimer": DISCLAIMER,
+        "conversation_id": str(conv.id),
+        "conversation_status": conv.status,
     }

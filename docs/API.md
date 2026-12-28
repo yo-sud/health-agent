@@ -77,11 +77,33 @@ Cuerpo de `/api/llm/generate`:
   "prompt": "¿Qué debo anotar en un check-in?",
   "max_new_tokens": 80,
   "temperature": 0.8,
-  "top_k": 40
+  "top_k": 40,
+  "conversation_id": null
 }
 ```
 
-Respuesta: `{reply, source, blocked, red_flags, disclaimer}` donde `source` es `mini-llm`, `guardrail` o `guardrail_output`. Si no hay artefactos cargados devuelve `503` con instrucciones de entrenamiento/publicación.
+`conversation_id` es opcional (UUID): si no se envía o es `null`, se crea una conversación nueva en el CRM; si se envía, el turno se añade a esa conversación propia del usuario. El guardrail también se guarda en el historial de la ficha.
+
+Respuesta: `{reply, source, blocked, red_flags, disclaimer, conversation_id, conversation_status}` donde `source` es `mini-llm`, `guardrail` o `guardrail_output`. Si no hay artefactos cargados devuelve `503` con instrucciones de entrenamiento/publicación.
+
+## CRM conversacional (`/api/crm`)
+
+Gestiona las conversaciones del mini-LLM en Neon (tablas `chat_conversations` y `chat_messages`, creadas automáticamente al iniciar la API). Usa solo datos demo sintéticos.
+
+Estados del embudo (`status`): `nuevo`, `en_seguimiento`, `pendiente`, `resuelto`.
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `GET` | `/api/crm/conversations?status=&scope=mine&limit=200` | Lista resúmenes con `messages_count`, `blocked_count`, `last_message`, `tag`, `status`, etc. `status` filtra por etapa. `scope=all` solo surte efecto si el usuario tiene rol `admin` |
+| `POST` | `/api/crm/conversations` | Crea conversación propia (`title`, `status`, `tag`, `notes`) → `201` |
+| `GET` | `/api/crm/conversations/{conversation_id}` | Detalle con el arreglo `messages` ordenado cronológicamente |
+| `PATCH` | `/api/crm/conversations/{conversation_id}` | Actualiza parcialmente `title`, `status`, `tag` (`null` la limpia) o `notes` (máx. 1000 caracteres) |
+| `DELETE` | `/api/crm/conversations/{conversation_id}` | Elimina la conversación y sus mensajes → `{ok, deleted_id}` |
+
+Reglas de acceso:
+- Un usuario con rol `usuario` solo ve y gestiona sus conversaciones (`user_id` del JWT). Intentar leer, editar, borrar o escribir en el LLM dentro de una conversación ajena devuelve `403` (`404` si el ID no existe).
+- Un usuario con rol `admin` puede listar todas con `scope=all`, ver detalles, actualizar la ficha CRM y eliminar conversaciones, pero solo escribe mensajes al mini-LLM en sus propias conversaciones.
+- Al enviar un mensaje nuevo en una conversación en estado `pendiente` o `resuelto`, pasa automáticamente a `en_seguimiento`.
 
 ## Errores habituales
 

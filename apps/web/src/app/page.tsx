@@ -8,5 +8,12 @@ export default function Home() {
   useEffect(() => {
     router.replace(getToken() ? '/dashboard' : '/login');
   }, [router]);
-  return <p className="muted">Cargando...</p>;
+  return (
+    <div style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="ha-panel" style={{ textAlign: 'center', minWidth: 240 }}>
+        <div className="ha-icon-box" style={{ margin: '0 auto 10px' }}>HA</div>
+        <p className="muted" style={{ margin: 0 }}>Cargando...</p>
+      </div>
+    </div>
+  );
 }

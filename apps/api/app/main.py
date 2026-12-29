@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import func, select
+from sqlalchemy import func, inspect, select, text
 from app.core.config import settings
 from app.core.db import Base, SessionLocal, engine
 from app.core.security import hash_password
@@ -31,6 +31,23 @@ def ensure_crm_tables() -> None:
         )
     except Exception as exc:  # pragma: no cover
         print(f"ADVERTENCIA: no se pudieron verificar/crear las tablas del CRM: {exc}")
+
+
+def ensure_auth_columns() -> None:
+    """Asegura la columna auth0_sub en users de forma idempotente (Postgres/Neon y SQLite), sin borrar datos."""
+    try:
+        inspector = inspect(engine)
+        if "users" not in inspector.get_table_names():
+            User.__table__.create(bind=engine, checkfirst=True)
+            return
+        cols = {c["name"] for c in inspect(engine).get_columns("users")}
+        if "auth0_sub" not in cols:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE users ADD COLUMN auth0_sub VARCHAR(255)"))
+        with engine.begin() as conn:
+            conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_users_auth0_sub ON users (auth0_sub)"))
+    except Exception as exc:  # pragma: no cover
+        print(f"ADVERTENCIA: no se pudo verificar la columna auth0_sub en users: {exc}")
 
 
 def seed_demo_crm(db, demo_user: User) -> None:
@@ -88,6 +105,7 @@ def seed_demo_crm(db, demo_user: User) -> None:
 @app.on_event("startup")
 def seed_demo_users():
     # Crea usuarios demo si faltan (entorno de prueba) y prepara el CRM.
+    ensure_auth_columns()
     ensure_crm_tables()
 
     db = SessionLocal()

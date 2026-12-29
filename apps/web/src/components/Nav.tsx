@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { clearSession, getUser } from '@/lib/api';
+import { useAuth0 } from '@auth0/auth0-react';
+import { clearSession, getAuthProvider, getUser } from '@/lib/api';
+import { AUTH0_ENABLED } from '@/lib/auth0-config';
 import { Icon, type IconName } from '@/components/Icon';
 
 const LINKS: { href: string; label: string; icon: IconName }[] = [
@@ -24,6 +26,7 @@ function initialsFrom(user: { full_name?: string; email?: string } | null): stri
 export function Nav() {
   const pathname = usePathname();
   const router = useRouter();
+  const { logout } = useAuth0();
   const [user, setUser] = useState<{ full_name?: string; email?: string; role?: string } | null>(null);
 
   useEffect(() => {
@@ -33,6 +36,20 @@ export function Nav() {
       setUser(null);
     }
   }, [pathname]);
+
+  function handleLogout() {
+    const provider = getAuthProvider();
+    clearSession();
+    if (provider === 'auth0' && AUTH0_ENABLED) {
+      try {
+        logout({ logoutParams: { returnTo: window.location.origin } });
+        return;
+      } catch {
+        // Si el SDK de Auth0 no está montado, caer al logout local.
+      }
+    }
+    router.push('/login');
+  }
 
   return (
     <nav className="ha-nav" aria-label="Navegación principal">
@@ -67,7 +84,7 @@ export function Nav() {
         <button
           type="button"
           className="ha-logout-btn"
-          onClick={() => { clearSession(); router.push('/login'); }}
+          onClick={handleLogout}
         >
           <Icon name="logout" size={15} />
           <span>Salir</span>

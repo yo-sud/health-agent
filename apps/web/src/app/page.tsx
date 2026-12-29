@@ -2,10 +2,14 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getToken } from '@/lib/api';
+import { AUTH0_ENABLED } from '@/lib/auth0-config';
 
 export default function Home() {
   const router = useRouter();
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    // Si venimos del callback de Auth0 (?code=...&state=...), dejamos que el SDK termine el canje del token.
+    if (AUTH0_ENABLED && params.has('code') && params.has('state')) return;
     router.replace(getToken() ? '/dashboard' : '/login');
   }, [router]);
   return (

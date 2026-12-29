@@ -1,5 +1,5 @@
 import uuid
-from sqlalchemy import String, Integer, Boolean, Text, DateTime, ForeignKey, Date, ARRAY
+from sqlalchemy import String, Integer, Boolean, Text, DateTime, ForeignKey, Date, ARRAY, Index
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
@@ -8,11 +8,14 @@ from app.core.db import Base
 
 class User(Base):
     __tablename__ = "users"
+    __table_args__ = (Index("ix_users_auth0_sub", "auth0_sub", unique=True),)
+
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     email: Mapped[str] = mapped_column(String, unique=True, nullable=False)
     full_name: Mapped[str] = mapped_column(String, nullable=False)
     password_hash: Mapped[str] = mapped_column(String, nullable=False)
     role: Mapped[str] = mapped_column(String, nullable=False, default="usuario")
+    auth0_sub: Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at: Mapped[DateTime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     checkins = relationship("Checkin", back_populates="user", cascade="all, delete-orphan")

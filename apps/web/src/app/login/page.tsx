@@ -1,11 +1,14 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuth0 } from '@auth0/auth0-react';
 import { apiFetch, setSession } from '@/lib/api';
+import { AUTH0_AUDIENCE, AUTH0_ENABLED } from '@/lib/auth0-config';
 import { Icon } from '@/components/Icon';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { loginWithRedirect } = useAuth0();
   const [mode, setMode] = useState<'login'|'register'>('login');
   const [email, setEmail] = useState('demo@healthagent.com');
   const [password, setPassword] = useState('Demo1234!');
@@ -13,6 +16,43 @@ export default function LoginPage() {
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [auth0Loading, setAuth0Loading] = useState(false);
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem('ha_auth_error');
+    if (saved) setError(saved);
+    function onAuthError(ev: Event) {
+      const detail = (ev as CustomEvent<string>).detail;
+      if (detail) {
+        setError(detail);
+        setAuth0Loading(false);
+      }
+    }
+    window.addEventListener('ha-auth-error', onAuthError);
+    return () => window.removeEventListener('ha-auth-error', onAuthError);
+  }, []);
+
+  async function handleAuth0Login() {
+    if (!AUTH0_ENABLED) return;
+    setError('');
+    setAuth0Loading(true);
+    try {
+      sessionStorage.removeItem('ha_auth_error');
+      sessionStorage.setItem('auth0_login_pending', '1');
+      await loginWithRedirect({
+        appState: { returnTo: '/dashboard' },
+        authorizationParams: {
+          redirect_uri: window.location.origin,
+          audience: AUTH0_AUDIENCE,
+          scope: 'openid profile email',
+        },
+      });
+    } catch (err: any) {
+      sessionStorage.removeItem('auth0_login_pending');
+      setError(err?.message || 'No se pudo iniciar sesión con Auth0');
+      setAuth0Loading(false);
+    }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -22,7 +62,7 @@ export default function LoginPage() {
       const body: any = { email, password };
       if (mode === 'register') body.full_name = fullName;
       const data = await apiFetch(path, { method: 'POST', body: JSON.stringify(body) });
-      setSession(data.access_token, data.user);
+      setSession(data.access_token, data.user, 'local');
       router.push('/dashboard');
     } catch (err: any) {
       setError(err.message || 'Error');
@@ -38,7 +78,7 @@ export default function LoginPage() {
         method: 'POST',
         body: JSON.stringify({ email: 'demo@healthagent.com', password: 'Demo1234!' }),
       });
-      setSession(data.access_token, data.user);
+      setSession(data.access_token, data.user, 'local');
       router.push('/dashboard');
     } catch (err: any) {
       setError(err.message || 'Error');
@@ -90,6 +130,23 @@ export default function LoginPage() {
           </div>
 
           {error && <div className="alert">{error}</div>}
+
+          {mode === 'login' && AUTH0_ENABLED && (
+            <>
+              <button
+                type="button"
+                className="btn login-auth0-btn"
+                disabled={auth0Loading || loading}
+                onClick={handleAuth0Login}
+              >
+                <Icon name="shield" size={17} />
+                {auth0Loading ? 'Redirigiendo a Auth0...' : 'Continuar con Auth0'}
+              </button>
+              <div className="login-divider" aria-hidden="true">
+                <span>o entra con tu correo</span>
+              </div>
+            </>
+          )}
 
           <form onSubmit={submit}>
             {mode === 'register' && (

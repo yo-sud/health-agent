@@ -7,6 +7,7 @@ create table if not exists users (
   full_name text not null,
   password_hash text not null,
   role text not null default 'usuario' check (role in ('usuario','admin')),
+  auth0_sub text unique,
   created_at timestamptz not null default now()
 );
 

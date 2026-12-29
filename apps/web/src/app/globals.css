@@ -419,6 +419,10 @@ h1,h2,h3 { margin-top: 0; }
 .login-form-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .login-form-head h2 { margin: 0; font-size: 22px; color: #1f2937; }
 .login-submit-btn { width: 100%; padding: 11px 16px; font-size: 15px; border-radius: 10px; margin-top: 4px; }
+.login-auth0-btn { width: 100%; padding: 11px 16px; font-size: 15px; border-radius: 10px; background: #111827; color: #ffffff; border-color: #111827; margin-bottom: 4px; }
+.login-auth0-btn:hover:not(:disabled) { background: #1f2937; border-color: #1f2937; }
+.login-divider { display: flex; align-items: center; gap: 10px; margin: 14px 0 12px; color: #6b7280; font-size: 12px; }
+.login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
 .login-demo-btn { width: 100%; margin-top: 10px; background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
 .login-demo-btn:hover:not(:disabled) { background: #ccfbf1; }
 .login-switch-row { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 16px; flex-wrap: wrap; }

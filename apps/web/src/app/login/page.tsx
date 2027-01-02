@@ -43,7 +43,6 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {/* Botón principal: Continuar con Auth0 */}
           <div className="login-auth0-box">
             <button
               type="button"
@@ -68,7 +67,7 @@ export default function LoginPage() {
 
           {/* <div className="login-switch-row"> */}
             {/* <span className="small muted">{mode === 'login' ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?'}</span> */ }
-            {/* <button type="button" className="ha-link-btn" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); }}> */}
+            {/* <button type="button" className="ha-link-btn" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); }}> }}
               {mode === 'login' ? 'Registrarme' : 'Iniciar sesión'}
             {/* */} />
           {/* </div> */}

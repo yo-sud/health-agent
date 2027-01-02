@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth0 } from '@auth0/auth0-react';
 import { Icon } from '@/components/Icon';
+import { AUTH0_AUDIENCE, AUTH0_ENABLED } from '@/lib/auth0-config';
 
 export default function LoginPage() {
   const { isAuthenticated, loginWithRedirect } = useAuth0();

@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth0 } from '@auth0/auth0-react';
 import { Icon } from '@/components/Icon';
-import { AUTH0_AUDIENCE, AUTH0_ENABLED } from '@/lib/auth0-config';
 
 export default function LoginPage() {
   const { isAuthenticated, loginWithRedirect } = useAuth0();
@@ -62,27 +61,6 @@ export default function LoginPage() {
           <div className="login-divider" aria-hidden="true">
             <span>o inicia con tu correo</span>
           </div>
-
-          {/* Ya no mostramos el formulario clásico ni las credenciales demo */}
-          {/* <form onSubmit={submit}> */}
-
-          {/* <div className="login-switch-row"> */}
-            {/* <span className="small muted">{mode === 'login' ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?'}</span> */ }
-            {/* <button type="button" className="ha-link-btn" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); }}> }}
-              {mode === 'login' ? 'Registrarme' : 'Iniciar sesión'}
-            {/* */} />
-          {/* </div> */}
-
-          {/* <div className="login-demo-box"> */}
-            {/* <span className="small muted">Credenciales demo</span> */}
-            {/* <div className="login-demo-creds"> */}
-              {/* <code>demo@healthagent.com</code> */}
-              {/* <span className="muted">/</span> */}
-              {/* <code>Demo1234!</code> */ }
-            {/* } */ }
-          {/* </div> */}
-
-          {/* <div className="login-footer-note muted small">Health Agent · Apoyo orientativo en salud · Solo datos de demostración</p> */ }
         </div>
       </div>
     </div>

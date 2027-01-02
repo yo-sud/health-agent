@@ -36,7 +36,7 @@ export default function LoginPage() {
         <div className="login-form-panel">
           {/* Acceso principal con Auth0 */}
           <div className="login-form-head">
-            <span className="ha-icon-box"><Icon name="login" size={20} /></span>
+            <span className="ha-icon-box"><Icon name="shield" size={20} /></span>
             <div>
               <h2>Iniciar sesión</h2>
               <p className="muted small" style={{ margin: '2px 0 0' }}>Accede con tu cuenta de Auth0.</p>
